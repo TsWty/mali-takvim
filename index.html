@@ -27,7 +27,6 @@
       </div>
 
       <div class="gcal-right">
-        <!-- Google Calendar'daki "Bugün" ikonu (içinde gün sayısı yazar) -->
         <button id="btnToday" class="today-icon-btn" aria-label="Bugüne Git" title="Bugüne Git">
           <span id="todayIconNum">20</span>
         </button>
@@ -46,14 +45,15 @@
       </div>
     </div>
 
-    <!-- Aylık Akıllı Özet Şeridi -->
-    <div id="summaryStrip" class="summary-strip">
+    <!-- Tıklanabilir Aylık Özet Şeridi -->
+    <button id="summaryStrip" class="summary-strip" type="button" title="Bu ayın tüm özetini aç">
       <span id="greetingText">Yükleniyor...</span>
-    </div>
+      <span class="summary-strip-cta">Detay ▾</span>
+    </button>
   </header>
 
   <main class="gcal-main">
-    <!-- 1. AY GÖRÜNÜMÜ (Google Takvim Izgarası + Alt Gün Detayı) -->
+    <!-- 1. AY GÖRÜNÜMÜ -->
     <section id="monthViewSection" class="month-view">
       <div class="weekdays-row">
         <div>Pzt</div>
@@ -67,11 +67,14 @@
 
       <div id="calendarGrid" class="calendar-grid"></div>
 
-      <!-- Seçili Günün Alt Detay Paneli (Google Takvim Alt Çekmecesi Gibi) -->
+      <!-- Seçili Günün Alt Detay Paneli -->
       <section class="day-agenda-panel">
         <div class="day-agenda-header">
-          <h2 id="selectedDayTitle">20 Aralık Pazar</h2>
-          <span id="selectedDayBadge" class="day-badge"></span>
+          <div>
+            <h2 id="selectedDayTitle">20 Aralık Pazar</h2>
+            <span id="selectedDayBadge" class="day-badge"></span>
+          </div>
+          <button id="btnAddNote" class="add-note-btn" type="button">+ Not Ekle</button>
         </div>
         <div id="selectedDayEvents" class="day-events-list"></div>
       </section>
@@ -90,13 +93,13 @@
     </footer>
   </main>
 
-  <!-- Google Takvim Tarzı Yüzen Buton (FAB) -->
+  <!-- Yüzen Buton (FAB) -->
   <button id="btnExportIcs" class="gcal-fab" title="Tüm Yılı Telefon Takvimine Aktar (.ics)">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
     <span>Telefona Aktar</span>
   </button>
 
-  <!-- Süre Uzatma Modalı -->
+  <!-- 1. Süre Uzatma Modalı -->
   <div id="extendModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="extendModalTitle">
     <div class="modal-backdrop"></div>
     <div class="modal-content">
@@ -118,24 +121,127 @@
     </div>
   </div>
 
-  <!-- Ayarlar Modalı -->
+  <!-- 2. WhatsApp Mükellefe Hatırlatma Modalı -->
+  <div id="whatsappModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="whatsappModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="whatsappModalTitle">💬 Mükellefe Hatırlat</h3>
+      <p id="whatsappEventMeta" class="modal-desc"></p>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="waIncludeFee" />
+        <span>Muhasebe ücreti / IBAN notu ekle</span>
+      </label>
+
+      <label class="field">
+        <span>Gönderilecek Mesaj (düzenlenebilir)</span>
+        <textarea id="waMessageInput" rows="7"></textarea>
+      </label>
+
+      <div class="modal-buttons">
+        <button id="btnWaClose" class="btn btn-secondary">Kapat</button>
+        <button id="btnWaCopy" class="btn btn-secondary">Kopyala</button>
+        <button id="btnWaSend" class="btn btn-whatsapp">WhatsApp'ta Aç</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Kişisel Not / Hatırlatma Modalı -->
+  <div id="noteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="noteModalTitle">Not / Hatırlatma Ekle</h3>
+      <label class="field">
+        <span>Tarih</span>
+        <input type="date" id="noteDateInput" />
+      </label>
+      <label class="field">
+        <span>Başlık</span>
+        <input type="text" id="noteTitleInput" placeholder="Örn: Ahmet Bey ücret hatırlatma" />
+      </label>
+      <label class="field">
+        <span>Açıklama (isteğe bağlı)</span>
+        <textarea id="noteDescInput" rows="3" placeholder="Kısa not ekleyebilirsiniz..."></textarea>
+      </label>
+      <div class="modal-buttons">
+        <button id="btnDeleteNote" class="btn btn-danger-outline hidden">Sil</button>
+        <button id="btnCancelNote" class="btn btn-secondary">Vazgeç</button>
+        <button id="btnSaveNote" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Aylık Özet Modalı -->
+  <div id="monthSummaryModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="monthSummaryTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="monthSummaryTitle">Bu Ayın Özeti</h3>
+      <p id="monthSummaryIntro" class="modal-desc"></p>
+      <div id="monthSummaryList" class="summary-list"></div>
+      <div class="modal-buttons" style="margin-top: 14px;">
+        <button id="btnCloseSummary" class="btn btn-primary">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Basitleştirilmiş Ayarlar Modalı -->
   <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-backdrop"></div>
     <div class="modal-content">
       <h3 id="settingsModalTitle">Takvim Ayarları</h3>
 
-      <label class="field">
-        <span>e-Defter Berat Yükleme Periyodu</span>
-        <select id="settingEdefterMode">
-          <option value="monthly">Aylık (Takip eden 3. ayın son günü)</option>
-          <option value="quarterly">3 Aylık (Geçici Vergi dönemleriyle)</option>
-        </select>
-      </label>
+      <div class="settings-section">
+        <div class="settings-section-title">Takvimde Gösterilecekler</div>
+        <div class="cat-check-list">
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="kdv" checked />
+            <span class="cat-dot cat-kdv"></span>
+            <span>KDV-1 & KDV-2 (25'i ve 28'i)</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="muhtasar" checked />
+            <span class="cat-dot cat-muhtasar"></span>
+            <span>Muhtasar & Damga (26'sı)</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="sgk" checked />
+            <span class="cat-dot cat-sgk"></span>
+            <span>SGK Prim Ödemeleri (Ay sonu)</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="gecici" checked />
+            <span class="cat-dot cat-gecici"></span>
+            <span>Geçici Vergi (4 Dönem — 17'si)</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="yillik" checked />
+            <span class="cat-dot cat-yillik"></span>
+            <span>Yıllık Gelir & Kurumlar Vergisi</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="edefter" checked />
+            <span class="cat-dot cat-edefter"></span>
+            <span>e-Defter Berat (10'u & 14'ü)</span>
+          </label>
+          <label class="checkbox-field compact">
+            <input type="checkbox" data-cat-toggle="gekap" checked />
+            <span class="cat-dot cat-gekap"></span>
+            <span>GEKAP (3 Aylık)</span>
+          </label>
+        </div>
+      </div>
 
-      <label class="checkbox-field">
-        <input type="checkbox" id="settingGecici4" />
-        <span>4. Dönem Geçici Vergi (Şubat) göster</span>
-      </label>
+      <div class="settings-section">
+        <div class="settings-section-title">WhatsApp İmza / IBAN (İsteğe Bağlı)</div>
+        <label class="field">
+          <span>Ofis / Mali Müşavir Adı</span>
+          <input type="text" id="settingOfficeName" placeholder="Örn: Yılmaz Mali Müşavirlik" />
+        </label>
+        <label class="field">
+          <span>IBAN (Ücret hatırlatmalarında eklenir)</span>
+          <input type="text" id="settingOfficeIban" placeholder="TR00 0000 0000 0000 0000 0000 00" />
+        </label>
+      </div>
 
       <label class="field">
         <span>GİB Uzatma Beslemesi (JSON URL)</span>

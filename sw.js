@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mali-takvim-v2';
+const CACHE_NAME = 'mali-takvim-v3';
 const ASSETS = [
   './',
   './index.html',
