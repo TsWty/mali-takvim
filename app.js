@@ -92,6 +92,8 @@
   const elMonthSummaryTitle = document.getElementById('monthSummaryTitle');
   const elMonthSummaryIntro = document.getElementById('monthSummaryIntro');
   const elMonthSummaryList = document.getElementById('monthSummaryList');
+  const elTabSummaryMonth = document.getElementById('tabSummaryMonth');
+  const elTabSummaryShifts = document.getElementById('tabSummaryShifts');
   const elSettingsModal = document.getElementById('settingsModal');
   const elSettingOfficeName = document.getElementById('settingOfficeName');
   const elSettingOfficeIban = document.getElementById('settingOfficeIban');
@@ -177,6 +179,14 @@
       const now = new Date();
       const horizon = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000);
       const candidates = [];
+      const MAJOR_CATS = new Set(['kdv', 'muhtasar', 'sgk', 'gecici', 'yillik', 'edefter']);
+      const DAY_SHORT = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+
+      const formatNameList = (names) => {
+        if (names.length === 1) return names[0];
+        if (names.length === 2) return `${names[0]} ve ${names[1]}`;
+        return `${names.slice(0, -1).join(', ')} ve ${names[names.length - 1]}`;
+      };
 
       // 1. Önümüzdeki 2 ayın 1'inde sabah 09:00 aylık özet bildirimi
       for (let offset = 1; offset <= 2; offset++) {
@@ -189,7 +199,7 @@
             const firstEv = mEvents[0];
             candidates.push({
               id: notifIdFor(`month-${y}-${m}`),
-              title: `Selam! ${MONTH_NAMES_TR[m - 1]} ${y} Mali Takvimi`,
+              title: `${MONTH_NAMES_TR[m - 1]} ${y} Mali Takvimi`,
               body: `Bu ay ${mEvents.length} kritik tarih var. En yakın: ${formatShortDateTR(firstEv.dueDate)} ${shortPillName(firstEv)}.`,
               channelId: NOTIF_CHANNEL_ID,
               schedule: { at: firstDay, allowWhileIdle: true }
@@ -198,7 +208,7 @@
         }
       }
 
-      // 2. Önümüzdeki 60 gündeki resmi son günler ve kişisel notlar
+      // Tüm yaklaşan etkinlikleri topla (çift kayıt olmadan)
       const years = [now.getFullYear(), now.getFullYear() + 1];
       const seenEv = new Set();
       const allEvents = [];
@@ -211,10 +221,12 @@
         }
       }
 
+      // 2. Resmi etkinlikleri aynı güne göre grupla (spam önleyici)
+      const officialByDate = {};
       for (const ev of allEvents) {
         if (state.completed[ev.id]) continue;
-        const dueAt = makeLocalAt9(ev.dueDate);
         if (ev.isCustomNote) {
+          const dueAt = makeLocalAt9(ev.dueDate);
           if (dueAt > now && dueAt <= horizon) {
             candidates.push({
               id: notifIdFor(`note-${ev.id}`),
@@ -225,27 +237,102 @@
             });
           }
         } else {
-          // 3 gün önce sabah 09:00
-          const threeDaysBefore = new Date(dueAt.getTime() - 3 * 24 * 60 * 60 * 1000);
-          if (threeDaysBefore > now && threeDaysBefore <= horizon) {
+          if (!officialByDate[ev.dueDate]) officialByDate[ev.dueDate] = [];
+          officialByDate[ev.dueDate].push(ev);
+        }
+      }
+
+      // 3. Kademeli ve gruplu bildirimler: 7 gün / 3 gün / 1 gün / son gün (09:00)
+      for (const dueISO of Object.keys(officialByDate).sort()) {
+        const group = officialByDate[dueISO];
+        const dueAt = makeLocalAt9(dueISO);
+        const hasMajor = group.some((e) => MAJOR_CATS.has(e.category));
+        const names = formatNameList(group.map((e) => shortPillName(e)));
+        const shortD = formatShortDateTR(dueISO);
+
+        if (hasMajor) {
+          const pre7 = new Date(dueAt.getTime() - 7 * 24 * 60 * 60 * 1000);
+          if (pre7 > now && pre7 <= horizon) {
             candidates.push({
-              id: notifIdFor(`pre3-${ev.id}`),
-              title: `3 Gün Kaldı: ${ev.title}`,
-              body: `${ev.periodLabel} · Son gün: ${formatShortDateTR(ev.dueDate)}`,
+              id: notifIdFor(`pre7-${dueISO}`),
+              title: `1 Hafta Kaldı (${shortD})`,
+              body: `${names} için son gün 1 hafta sonra.`,
               channelId: NOTIF_CHANNEL_ID,
-              schedule: { at: threeDaysBefore, allowWhileIdle: true }
+              schedule: { at: pre7, allowWhileIdle: true }
             });
           }
-          // Son gün sabah 09:00
-          if (dueAt > now && dueAt <= horizon) {
+        }
+
+        const pre3 = new Date(dueAt.getTime() - 3 * 24 * 60 * 60 * 1000);
+        if (pre3 > now && pre3 <= horizon) {
+          candidates.push({
+            id: notifIdFor(`pre3-${dueISO}`),
+            title: `3 Gün Kaldı (${shortD})`,
+            body: `${names} — Son gün: ${formatDateTR(dueISO)}.`,
+            channelId: NOTIF_CHANNEL_ID,
+            schedule: { at: pre3, allowWhileIdle: true }
+          });
+        }
+
+        if (hasMajor) {
+          const pre1 = new Date(dueAt.getTime() - 1 * 24 * 60 * 60 * 1000);
+          if (pre1 > now && pre1 <= horizon) {
             candidates.push({
-              id: notifIdFor(`due-${ev.id}`),
-              title: `BUGÜN SON GÜN: ${ev.title}`,
-              body: `${ev.periodLabel} beyan/ödeme işlemini unutmayın.`,
+              id: notifIdFor(`pre1-${dueISO}`),
+              title: `Yarın Son Gün (${shortD})`,
+              body: `${names} için yarın son gün.`,
               channelId: NOTIF_CHANNEL_ID,
-              schedule: { at: dueAt, allowWhileIdle: true }
+              schedule: { at: pre1, allowWhileIdle: true }
             });
           }
+        }
+
+        if (dueAt > now && dueAt <= horizon) {
+          candidates.push({
+            id: notifIdFor(`due-${dueISO}`),
+            title: 'BUGÜN SON GÜN',
+            body: `${names} — Beyan ve ödeme işlemlerini unutmayın.`,
+            channelId: NOTIF_CHANNEL_ID,
+            schedule: { at: dueAt, allowWhileIdle: true }
+          });
+        }
+      }
+
+      // 4. Pazartesi Sabahı Haftalık Özet (09:00) — sadece yoğun/son günlü haftalarda
+      const nextMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 0, 0, 0);
+      const dow = nextMonday.getDay();
+      const daysUntilMon = dow === 1 ? (nextMonday <= now ? 7 : 0) : ((8 - dow) % 7);
+      nextMonday.setDate(nextMonday.getDate() + daysUntilMon);
+
+      for (let w = 0; w < 6; w++) {
+        const mon = new Date(nextMonday.getTime() + w * 7 * 24 * 60 * 60 * 1000);
+        if (mon <= now || mon > horizon) continue;
+        const sun = new Date(mon.getTime() + 6 * 24 * 60 * 60 * 1000);
+        const monISO = toISODate(mon);
+        const sunISO = toISODate(sun);
+
+        const weekEvents = Object.keys(officialByDate)
+          .filter((d) => d >= monISO && d <= sunISO)
+          .sort()
+          .flatMap((d) => officialByDate[d]);
+
+        if (weekEvents.length > 0) {
+          const daySummaries = Object.keys(officialByDate)
+            .filter((d) => d >= monISO && d <= sunISO)
+            .sort()
+            .map((d) => {
+              const [yy, mm, dd] = d.split('-').map(Number);
+              const dObj = new Date(yy, mm - 1, dd);
+              const names = officialByDate[d].map((e) => shortPillName(e)).join(', ');
+              return `${DAY_SHORT[dObj.getDay()]}: ${names}`;
+            });
+          candidates.push({
+            id: notifIdFor(`week-${monISO}`),
+            title: `Haftalık Mali Özet (${weekEvents.length} son gün)`,
+            body: daySummaries.join(' · '),
+            channelId: NOTIF_CHANNEL_ID,
+            schedule: { at: mon, allowWhileIdle: true }
+          });
         }
       }
 
@@ -257,7 +344,7 @@
       }
 
       if (elNativeNotifStatus) {
-        elNativeNotifStatus.textContent = `Bildirimler aktif (${batch.length} hatırlatma planlandı — önümüzdeki 60 gün).`;
+        elNativeNotifStatus.textContent = `Bildirimler aktif (${batch.length} planlı · 1 hafta / 3 gün / 1 gün / son gün + Pazartesi özeti).`;
       }
     } catch {
       if (elNativeNotifStatus) {
@@ -446,12 +533,28 @@
     const dueToday = pending.filter((ev) => ev.dueDate === todayISO);
     const upcoming = pending.filter((ev) => ev.dueDate > todayISO);
 
+    // Önümüzdeki 14 gün için yoğun hafta / tatil kayması öngörüsü
+    const next14 = getYearEvents(curYear)
+      .concat(curMonth === 12 ? getOfficialYearEvents(curYear + 1) : [])
+      .filter((ev) => !ev.isCustomNote && !state.completed[ev.id])
+      .filter((ev) => {
+        const d = daysBetween(todayISO, ev.dueDate);
+        return d >= 0 && d <= 14;
+      });
+    const isBusy = next14.length >= 3 || next14.some((ev) => ev.category === 'gecici' || ev.category === 'yillik');
+    const hasShiftSoon = next14.some((ev) => ev.shifted);
+
     if (dueToday.length > 0) {
       elGreetingText.innerHTML = `<strong class="text-danger">Bugün son gün:</strong> ${dueToday.map((e) => shortPillName(e)).join(', ')}`;
     } else if (upcoming.length > 0) {
       const next = upcoming[0];
       const diff = daysBetween(todayISO, next.dueDate);
-      elGreetingText.innerHTML = `Bu ay <b>${pending.length}</b> bekleyen · En yakın: <b>${formatShortDateTR(next.dueDate)} ${shortPillName(next)}</b> (${diff} gün)`;
+      const prefix = isBusy
+        ? 'Yoğun dönem · '
+        : hasShiftSoon
+          ? 'Tatil kayması var · '
+          : '';
+      elGreetingText.innerHTML = `${prefix}En yakın: <b>${formatShortDateTR(next.dueDate)} ${shortPillName(next)}</b> (${diff} gün · ${pending.length} bekleyen)`;
     } else {
       elGreetingText.textContent = `${MONTH_NAMES_TR[curMonth - 1]} ayındaki tüm işlemler tamamlandı.`;
     }
@@ -760,34 +863,85 @@
     openModal(elNoteModal);
   }
 
-  function openMonthSummaryModal() {
-    const monthName = MONTH_NAMES_TR[state.viewMonth - 1];
-    const events = getMonthEvents(state.viewYear, state.viewMonth);
-    const officialCount = events.filter((e) => !e.isCustomNote).length;
-    const pendingCount = events.filter((e) => !state.completed[e.id]).length;
+  function isOnlyWeekendShift(reason) {
+    if (!reason) return true;
+    const parts = reason.split(',').map((s) => s.trim()).filter(Boolean);
+    return parts.every((p) => p === 'Cumartesi (Hafta Sonu)' || p === 'Pazar (Hafta Sonu)');
+  }
 
-    elMonthSummaryTitle.textContent = `${monthName} ${state.viewYear} Özeti`;
-    elMonthSummaryIntro.textContent = `Bu ay ${officialCount} resmi tarih var (${pendingCount} bekleyen). Tarihe dokunarak o güne gidebilirsiniz.`;
+  function renderSummaryTab(tab) {
+    const isShifts = tab === 'shifts';
+    elTabSummaryMonth.classList.toggle('active', !isShifts);
+    elTabSummaryMonth.setAttribute('aria-selected', String(!isShifts));
+    elTabSummaryShifts.classList.toggle('active', isShifts);
+    elTabSummaryShifts.setAttribute('aria-selected', String(isShifts));
 
-    if (events.length === 0) {
-      elMonthSummaryList.innerHTML = '<div class="empty-day">Bu ay için kayıtlı tarih yok.</div>';
-    } else {
-      elMonthSummaryList.innerHTML = events
-        .map((ev) => {
-          const isDone = Boolean(state.completed[ev.id]);
-          const diff = daysBetween(todayISO, ev.dueDate);
-          const leftText = isDone ? 'Bitti' : diff === 0 ? 'Bugün' : diff > 0 ? `${diff} gün` : 'Geçti';
-          return `
-            <div class="summary-row ${isDone ? 'done' : ''}" data-jump-date="${ev.dueDate}">
-              <span class="cat-dot cat-${ev.category}"></span>
-              <span class="summary-row-date">${formatShortDateTR(ev.dueDate)}</span>
-              <span class="summary-row-title">${escapeHtml(ev.title)}</span>
-              <span class="summary-row-left">${leftText}</span>
-            </div>
-          `;
-        })
-        .join('');
+    if (!isShifts) {
+      const monthName = MONTH_NAMES_TR[state.viewMonth - 1];
+      const events = getMonthEvents(state.viewYear, state.viewMonth);
+      const officialCount = events.filter((e) => !e.isCustomNote).length;
+      const pendingCount = events.filter((e) => !state.completed[e.id]).length;
+
+      elMonthSummaryTitle.textContent = `${monthName} ${state.viewYear} Özeti`;
+      elMonthSummaryIntro.textContent = `Bu ay ${officialCount} resmi tarih var (${pendingCount} bekleyen). Tarihe dokunarak o güne gidebilirsiniz.`;
+
+      if (events.length === 0) {
+        elMonthSummaryList.innerHTML = '<div class="empty-day">Bu ay için kayıtlı tarih yok.</div>';
+      } else {
+        elMonthSummaryList.innerHTML = events
+          .map((ev) => {
+            const isDone = Boolean(state.completed[ev.id]);
+            const diff = daysBetween(todayISO, ev.dueDate);
+            const leftText = isDone ? 'Bitti' : diff === 0 ? 'Bugün' : diff > 0 ? `${diff} gün` : 'Geçti';
+            return `
+              <div class="summary-row ${isDone ? 'done' : ''}" data-jump-date="${ev.dueDate}">
+                <span class="cat-dot cat-${ev.category}"></span>
+                <span class="summary-row-date">${formatShortDateTR(ev.dueDate)}</span>
+                <span class="summary-row-title">${escapeHtml(ev.title)}</span>
+                <span class="summary-row-left">${leftText}</span>
+              </div>
+            `;
+          })
+          .join('');
+      }
+      return;
     }
+
+    // Tatil Kaymaları Sekmesi
+    const shifted = getOfficialYearEvents(state.viewYear).filter((ev) => ev.shifted);
+    const holidayShifted = shifted.filter((ev) => !isOnlyWeekendShift(ev.shiftReason));
+    const weekendShifted = shifted.filter((ev) => isOnlyWeekendShift(ev.shiftReason));
+
+    elMonthSummaryTitle.textContent = `${state.viewYear} Tatil Kaymaları`;
+    elMonthSummaryIntro.textContent = `${state.viewYear} yılında ${holidayShifted.length} bayram/resmi tatil, ${weekendShifted.length} hafta sonu kaynaklı tarih kayması var. Satıra dokunarak o güne gidebilirsiniz.`;
+
+    if (shifted.length === 0) {
+      elMonthSummaryList.innerHTML = '<div class="empty-day">Bu yıl için kayan tarih bulunmuyor.</div>';
+      return;
+    }
+
+    const ordered = [...holidayShifted, ...weekendShifted];
+    elMonthSummaryList.innerHTML = ordered
+      .map((ev) => {
+        const isHoliday = !isOnlyWeekendShift(ev.shiftReason);
+        return `
+          <div class="shift-row" data-jump-date="${ev.dueDate}">
+            <div class="shift-row-top">
+              <span class="shift-row-title">${escapeHtml(ev.title)}</span>
+              <span class="${isHoliday ? 'shift-badge-holiday' : 'shift-badge-weekend'}">
+                ${isHoliday ? 'Resmi Tatil' : 'Hafta Sonu'}
+              </span>
+            </div>
+            <div class="shift-dates">Normalde ${formatShortDateTR(ev.originalDate)} → Yeni: ${formatShortDateTR(ev.dueDate)}</div>
+            <div class="shift-reason">${escapeHtml(ev.shiftReason)}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function openMonthSummaryModal(tab = 'month') {
+    renderSummaryTab(tab);
     openModal(elMonthSummaryModal);
   }
 
@@ -838,6 +992,11 @@
       lines.push(`DTEND;VALUE=DATE:${nextYmd}`);
       lines.push(`SUMMARY:${ev.title}${ev.isCustomNote ? '' : ' (' + ev.periodLabel + ')'}`);
       lines.push(`DESCRIPTION:${(ev.description || '').replace(/\r?\n/g, ' ')}${ev.isExtended ? ' [GİB Uzatmalı: ' + ev.extensionNote + ']' : ''}`);
+      lines.push('BEGIN:VALARM');
+      lines.push('ACTION:DISPLAY');
+      lines.push(`DESCRIPTION:1 hafta kaldı: ${ev.title}`);
+      lines.push('TRIGGER:-P7DT15H');
+      lines.push('END:VALARM');
       lines.push('BEGIN:VALARM');
       lines.push('ACTION:DISPLAY');
       lines.push(`DESCRIPTION:3 gün kaldı: ${ev.title}`);
@@ -1029,7 +1188,9 @@
     renderAll();
   });
 
-  document.getElementById('summaryStrip').addEventListener('click', openMonthSummaryModal);
+  document.getElementById('summaryStrip').addEventListener('click', () => openMonthSummaryModal('month'));
+  elTabSummaryMonth.addEventListener('click', () => renderSummaryTab('month'));
+  elTabSummaryShifts.addEventListener('click', () => renderSummaryTab('shifts'));
   document.getElementById('btnCloseSummary').addEventListener('click', () => closeAllModals(false));
 
   elGibAlertBanner.addEventListener('click', openGibNoticesModal);

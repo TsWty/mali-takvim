@@ -106,7 +106,7 @@
 
       <div id="nativeNotifBanner" class="sync-option-card success-card hidden">
         <div class="sync-option-title">Android Yerel Bildirimler Aktif</div>
-        <p class="sync-option-desc">Ay başında, son günden 3 gün önce ve son gün sabah 09:00'da doğrudan Mali Takvim uygulamasından bildirim alırsınız.</p>
+        <p class="sync-option-desc">1 hafta önce, 3 gün önce, 1 gün önce, son gün ve Pazartesi haftalık özet (09:00) doğrudan Mali Takvim uygulamasından gruplanarak gelir.</p>
       </div>
 
       <div class="sync-option-card primary-card">
@@ -230,6 +230,10 @@
     <div class="modal-content m3-sheet">
       <div class="sheet-handle"></div>
       <h3 id="monthSummaryTitle">Bu Ayın Özeti</h3>
+      <div class="m3-segmented" role="tablist">
+        <button id="tabSummaryMonth" class="seg-btn active" type="button" role="tab" aria-selected="true">Bu Ayın Özeti</button>
+        <button id="tabSummaryShifts" class="seg-btn" type="button" role="tab" aria-selected="false">Tatil Kaymaları</button>
+      </div>
       <p id="monthSummaryIntro" class="modal-desc"></p>
       <div id="monthSummaryList" class="summary-list"></div>
       <div class="modal-buttons" style="margin-top: 14px;">

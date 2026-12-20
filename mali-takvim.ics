@@ -10,11 +10,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT4H
 X-PUBLISHED-TTL:PT4H
 BEGIN:VEVENT
 UID:2026-01-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260112
 DTEND;VALUE=DATE:20260113
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Eylül 2025 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Eylül 2025 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-01-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -28,11 +33,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260114
 DTEND;VALUE=DATE:20260115
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Eylül 2025 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Eylül 2025 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -46,11 +56,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260126
 DTEND;VALUE=DATE:20260127
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Aralık 2025)
 DESCRIPTION:Aralık 2025 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-01-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -64,11 +79,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260126
 DTEND;VALUE=DATE:20260127
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Aralık 2025 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Aralık 2025 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -82,11 +102,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260126
 DTEND;VALUE=DATE:20260127
 SUMMARY:Damga Vergisi Beyannamesi (Aralık 2025)
 DESCRIPTION:Aralık 2025 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -100,11 +125,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260128
 DTEND;VALUE=DATE:20260129
 SUMMARY:KDV-1 Beyannamesi (Aralık 2025)
 DESCRIPTION:Aralık 2025 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -118,11 +148,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Aralık 2025)
 DESCRIPTION:Aralık 2025 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -136,11 +171,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-gekap4@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
 SUMMARY:GEKAP Beyannamesi (4. Dönem) (Ekim-Aralık 2025)
 DESCRIPTION:2025 yılı 4. dönem Geri Kazanım Katılım Payı (Poşet/Ambalaj) beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (4. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (4. Dönem)
@@ -154,11 +194,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-mtv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260202
 DTEND;VALUE=DATE:20260203
 SUMMARY:MTV 1. Taksit Ödemesi (2026 Yılı)
 DESCRIPTION:2026 yılı Motorlu Taşıtlar Vergisi (MTV) 1. taksit son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: MTV 1. Taksit Ödemesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: MTV 1. Taksit Ödemesi
@@ -172,11 +217,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260210
 DTEND;VALUE=DATE:20260211
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ekim 2025 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ekim 2025 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -190,11 +240,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260216
 DTEND;VALUE=DATE:20260217
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Ekim 2025 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Ekim 2025 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-02-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -208,11 +263,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-gecici4@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260217
 DTEND;VALUE=DATE:20260218
 SUMMARY:Geçici Vergi (4. Dönem) (Ekim-Aralık 2025)
 DESCRIPTION:2025 yılı 4. dönem (Ekim-Kasım-Aralık) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (4. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (4. Dönem)
@@ -226,11 +286,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260225
 DTEND;VALUE=DATE:20260226
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ocak 2026)
 DESCRIPTION:Ocak 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -244,11 +309,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260226
 DTEND;VALUE=DATE:20260227
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ocak 2026)
 DESCRIPTION:Ocak 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -262,11 +332,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260226
 DTEND;VALUE=DATE:20260227
 SUMMARY:Damga Vergisi Beyannamesi (Ocak 2026)
 DESCRIPTION:Ocak 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -280,11 +355,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260302
 DTEND;VALUE=DATE:20260303
 SUMMARY:KDV-1 Beyannamesi (Ocak 2026)
 DESCRIPTION:Ocak 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2026-02-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -298,11 +378,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260302
 DTEND;VALUE=DATE:20260303
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ocak 2026)
 DESCRIPTION:Ocak 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-02-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -316,11 +401,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260310
 DTEND;VALUE=DATE:20260311
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Kasım 2025 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Kasım 2025 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -334,11 +424,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260316
 DTEND;VALUE=DATE:20260317
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Kasım 2025 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Kasım 2025 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-03-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -352,11 +447,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260325
 DTEND;VALUE=DATE:20260326
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Şubat 2026)
 DESCRIPTION:Şubat 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -370,11 +470,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260326
 DTEND;VALUE=DATE:20260327
 SUMMARY:Muhtasar & SGK (MUHSGK) (Şubat 2026)
 DESCRIPTION:Şubat 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -388,11 +493,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260326
 DTEND;VALUE=DATE:20260327
 SUMMARY:Damga Vergisi Beyannamesi (Şubat 2026)
 DESCRIPTION:Şubat 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -406,11 +516,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260330
 DTEND;VALUE=DATE:20260331
 SUMMARY:KDV-1 Beyannamesi (Şubat 2026)
 DESCRIPTION:Şubat 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2026-03-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -424,11 +539,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260331
 DTEND;VALUE=DATE:20260401
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Şubat 2026)
 DESCRIPTION:Şubat 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -442,11 +562,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260331
 DTEND;VALUE=DATE:20260401
 SUMMARY:Yıllık Gelir Vergisi (1. Taksit) (2025 Yılı)
 DESCRIPTION:2025 takvim yılına ait Yıllık Gelir Vergisi beyanı ve 1. taksit ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Gelir Vergisi (1. Taksit)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Gelir Vergisi (1. Taksit)
@@ -460,11 +585,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260410
 DTEND;VALUE=DATE:20260411
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Aralık 2025 (Aylık) + Ekim-Aralık 2025 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Aralık 2025 (Aylık) + Ekim-Aralık 2025 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -478,11 +608,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260427
 DTEND;VALUE=DATE:20260428
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Mart 2026)
 DESCRIPTION:Mart 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-04-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -496,11 +631,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260427
 DTEND;VALUE=DATE:20260428
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Mart 2026 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Mart 2026 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2026-04-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -514,11 +654,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260427
 DTEND;VALUE=DATE:20260428
 SUMMARY:Damga Vergisi Beyannamesi (Mart 2026)
 DESCRIPTION:Mart 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-04-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -532,11 +677,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260428
 DTEND;VALUE=DATE:20260429
 SUMMARY:KDV-1 Beyannamesi (Mart 2026)
 DESCRIPTION:Mart 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -550,11 +700,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260430
 DTEND;VALUE=DATE:20260501
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Mart 2026)
 DESCRIPTION:Mart 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -568,11 +723,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260430
 DTEND;VALUE=DATE:20260501
 SUMMARY:Kurumlar Vergisi Beyannamesi (2025 Yılı)
 DESCRIPTION:2025 hesap dönemine ait Kurumlar Vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Kurumlar Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Kurumlar Vergisi Beyannamesi
@@ -586,11 +746,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-gekap1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260430
 DTEND;VALUE=DATE:20260501
 SUMMARY:GEKAP Beyannamesi (1. Dönem) (Ocak-Mart 2026)
 DESCRIPTION:2026 yılı 1. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (1. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (1. Dönem)
@@ -604,11 +769,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260511
 DTEND;VALUE=DATE:20260512
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ocak 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ocak 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-05-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -622,11 +792,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260514
 DTEND;VALUE=DATE:20260515
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Aralık 2025 & Ocak 2026 (Aylık) + Ekim-Aralık 2025 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Aralık 2025 & Ocak 2026 (Aylık) + Ekim-Aralık 2025 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -640,11 +815,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-gecici1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260518
 DTEND;VALUE=DATE:20260519
 SUMMARY:Geçici Vergi (1. Dönem) (Ocak-Mart 2026)
 DESCRIPTION:2026 yılı 1. dönem (Ocak-Şubat-Mart) Geçici Vergi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-05-17 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (1. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (1. Dönem)
@@ -658,11 +838,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260525
 DTEND;VALUE=DATE:20260526
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Nisan 2026)
 DESCRIPTION:Nisan 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -676,11 +861,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260526
 DTEND;VALUE=DATE:20260527
 SUMMARY:Muhtasar & SGK (MUHSGK) (Nisan 2026)
 DESCRIPTION:Nisan 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -694,11 +884,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260526
 DTEND;VALUE=DATE:20260527
 SUMMARY:Damga Vergisi Beyannamesi (Nisan 2026)
 DESCRIPTION:Nisan 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -712,11 +907,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
 SUMMARY:KDV-1 Beyannamesi (Nisan 2026)
 DESCRIPTION:Nisan 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2026-05-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -730,11 +930,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Nisan 2026)
 DESCRIPTION:Nisan 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-05-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -748,11 +953,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-emlak1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
 SUMMARY:Emlak Vergisi 1. Taksit (2026 Yılı)
 DESCRIPTION:2026 yılı Emlak Vergisi ve Çevre Temizlik Vergisi 1. taksit son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-05-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Emlak Vergisi 1. Taksit
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Emlak Vergisi 1. Taksit
@@ -766,11 +976,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260610
 DTEND;VALUE=DATE:20260611
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Şubat 2026 (Aylık) + Ocak-Mart 2026 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Şubat 2026 (Aylık) + Ocak-Mart 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -784,11 +999,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Şubat 2026 (Aylık) + Ocak-Mart 2026 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Şubat 2026 (Aylık) + Ocak-Mart 2026 (3 Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-06-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -802,11 +1022,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260625
 DTEND;VALUE=DATE:20260626
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Mayıs 2026)
 DESCRIPTION:Mayıs 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -820,11 +1045,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260626
 DTEND;VALUE=DATE:20260627
 SUMMARY:Muhtasar & SGK (MUHSGK) (Mayıs 2026)
 DESCRIPTION:Mayıs 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -838,11 +1068,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260626
 DTEND;VALUE=DATE:20260627
 SUMMARY:Damga Vergisi Beyannamesi (Mayıs 2026)
 DESCRIPTION:Mayıs 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -856,11 +1091,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
 SUMMARY:KDV-1 Beyannamesi (Mayıs 2026)
 DESCRIPTION:Mayıs 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2026-06-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -874,11 +1114,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Mayıs 2026)
 DESCRIPTION:Mayıs 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -892,11 +1137,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-edonusum1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260630
 DTEND;VALUE=DATE:20260701
 SUMMARY:e-Fatura / e-Defter Geçiş Başvuru (2026 Ara Dönem)
 DESCRIPTION:Ciro haddini aşan mükellefler için e-Fatura / e-Arşiv / e-Defter zorunlu geçiş son başvuru günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Fatura / e-Defter Geçiş Başvuru
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Fatura / e-Defter Geçiş Başvuru
@@ -910,11 +1160,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260710
 DTEND;VALUE=DATE:20260711
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Mart 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Mart 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -928,11 +1183,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260714
 DTEND;VALUE=DATE:20260715
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Mart 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Mart 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -946,11 +1206,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260728
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Haziran 2026)
 DESCRIPTION:Haziran 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-07-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -964,11 +1229,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260728
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Haziran 2026 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Haziran 2026 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2026-07-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -982,11 +1252,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260728
 SUMMARY:Damga Vergisi Beyannamesi (Haziran 2026)
 DESCRIPTION:Haziran 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-07-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1000,11 +1275,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260728
 DTEND;VALUE=DATE:20260729
 SUMMARY:KDV-1 Beyannamesi (Haziran 2026)
 DESCRIPTION:Haziran 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1018,11 +1298,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Haziran 2026)
 DESCRIPTION:Haziran 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1036,11 +1321,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-gelir2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
 SUMMARY:Yıllık Gelir Vergisi (2. Taksit) (2025 Yılı)
 DESCRIPTION:2025 yılı Yıllık Gelir Vergisi 2. taksit ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Gelir Vergisi (2. Taksit)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Gelir Vergisi (2. Taksit)
@@ -1054,11 +1344,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-gekap2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
 SUMMARY:GEKAP Beyannamesi (2. Dönem) (Nisan-Haziran 2026)
 DESCRIPTION:2026 yılı 2. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (2. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (2. Dönem)
@@ -1072,11 +1367,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-mtv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
 SUMMARY:MTV 2. Taksit Ödemesi (2026 Yılı)
 DESCRIPTION:2026 yılı Motorlu Taşıtlar Vergisi (MTV) 2. taksit son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: MTV 2. Taksit Ödemesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: MTV 2. Taksit Ödemesi
@@ -1090,11 +1390,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260810
 DTEND;VALUE=DATE:20260811
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Nisan 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Nisan 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1108,11 +1413,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260814
 DTEND;VALUE=DATE:20260815
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Nisan 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Nisan 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1126,11 +1436,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-gecici2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260817
 DTEND;VALUE=DATE:20260818
 SUMMARY:Geçici Vergi (2. Dönem) (Nisan-Haziran 2026)
 DESCRIPTION:2026 yılı 2. dönem (Nisan-Mayıs-Haziran) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (2. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (2. Dönem)
@@ -1144,11 +1459,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260825
 DTEND;VALUE=DATE:20260826
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Temmuz 2026)
 DESCRIPTION:Temmuz 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1162,11 +1482,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260826
 DTEND;VALUE=DATE:20260827
 SUMMARY:Muhtasar & SGK (MUHSGK) (Temmuz 2026)
 DESCRIPTION:Temmuz 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -1180,11 +1505,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260826
 DTEND;VALUE=DATE:20260827
 SUMMARY:Damga Vergisi Beyannamesi (Temmuz 2026)
 DESCRIPTION:Temmuz 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1198,11 +1528,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
 SUMMARY:KDV-1 Beyannamesi (Temmuz 2026)
 DESCRIPTION:Temmuz 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1216,11 +1551,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260831
 DTEND;VALUE=DATE:20260901
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Temmuz 2026)
 DESCRIPTION:Temmuz 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1234,11 +1574,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260910
 DTEND;VALUE=DATE:20260911
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Mayıs 2026 (Aylık) + Nisan-Haziran 2026 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Mayıs 2026 (Aylık) + Nisan-Haziran 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1252,11 +1597,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260914
 DTEND;VALUE=DATE:20260915
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Mayıs 2026 (Aylık) + Nisan-Haziran 2026 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Mayıs 2026 (Aylık) + Nisan-Haziran 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1270,11 +1620,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260925
 DTEND;VALUE=DATE:20260926
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ağustos 2026)
 DESCRIPTION:Ağustos 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1288,11 +1643,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20260929
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ağustos 2026)
 DESCRIPTION:Ağustos 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2026-09-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -1306,11 +1666,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20260929
 SUMMARY:Damga Vergisi Beyannamesi (Ağustos 2026)
 DESCRIPTION:Ağustos 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-09-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1324,11 +1689,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20260929
 SUMMARY:KDV-1 Beyannamesi (Ağustos 2026)
 DESCRIPTION:Ağustos 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1342,11 +1712,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20260930
 DTEND;VALUE=DATE:20261001
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ağustos 2026)
 DESCRIPTION:Ağustos 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1360,11 +1735,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261013
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Haziran 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Haziran 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-10-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1378,11 +1758,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261014
 DTEND;VALUE=DATE:20261015
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Haziran 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Haziran 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1396,11 +1781,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Eylül 2026)
 DESCRIPTION:Eylül 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-10-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1414,11 +1804,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Eylül 2026 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Eylül 2026 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -1432,11 +1827,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:Damga Vergisi Beyannamesi (Eylül 2026)
 DESCRIPTION:Eylül 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1450,11 +1850,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 SUMMARY:KDV-1 Beyannamesi (Eylül 2026)
 DESCRIPTION:Eylül 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1468,11 +1873,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Eylül 2026)
 DESCRIPTION:Eylül 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2026-10-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1486,11 +1896,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-gekap3@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:GEKAP Beyannamesi (3. Dönem) (Temmuz-Eylül 2026)
 DESCRIPTION:2026 yılı 3. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-10-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (3. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (3. Dönem)
@@ -1504,11 +1919,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Temmuz 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Temmuz 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1522,11 +1942,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Temmuz 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Temmuz 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2026-11-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1540,11 +1965,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-gecici3@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Geçici Vergi (3. Dönem) (Temmuz-Eylül 2026)
 DESCRIPTION:2026 yılı 3. dönem (Temmuz-Ağustos-Eylül) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (3. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (3. Dönem)
@@ -1558,11 +1988,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ekim 2026)
 DESCRIPTION:Ekim 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1576,11 +2011,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ekim 2026)
 DESCRIPTION:Ekim 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -1594,11 +2034,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Damga Vergisi Beyannamesi (Ekim 2026)
 DESCRIPTION:Ekim 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1612,11 +2057,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:KDV-1 Beyannamesi (Ekim 2026)
 DESCRIPTION:Ekim 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2026-11-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1630,11 +2080,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ekim 2026)
 DESCRIPTION:Ekim 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1648,11 +2103,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-emlak2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Emlak Vergisi 2. Taksit (2026 Yılı)
 DESCRIPTION:2026 yılı Emlak Vergisi ve Çevre Temizlik Vergisi 2. taksit son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Emlak Vergisi 2. Taksit
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Emlak Vergisi 2. Taksit
@@ -1666,11 +2126,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ağustos 2026 (Aylık) + Temmuz-Eylül 2026 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ağustos 2026 (Aylık) + Temmuz-Eylül 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1684,11 +2149,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Ağustos 2026 (Aylık) + Temmuz-Eylül 2026 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Ağustos 2026 (Aylık) + Temmuz-Eylül 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1702,11 +2172,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-tasdik@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Yıllık Defter Tasdik Hatırlatma (2027 Yılı)
 DESCRIPTION:2027 yılı için fiziki defter açılış tasdikleri ve e-Defter geçiş hazırlık kontrolü (son gün 31 Aralık).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Defter Tasdik Hatırlatma
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Defter Tasdik Hatırlatma
@@ -1720,11 +2195,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Kasım 2026)
 DESCRIPTION:Kasım 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1738,11 +2218,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Muhtasar & SGK (MUHSGK) (Kasım 2026)
 DESCRIPTION:Kasım 2026 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2026-12-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -1756,11 +2241,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Damga Vergisi Beyannamesi (Kasım 2026)
 DESCRIPTION:Kasım 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2026-12-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1774,11 +2264,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:KDV-1 Beyannamesi (Kasım 2026)
 DESCRIPTION:Kasım 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1792,11 +2287,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Kasım 2026)
 DESCRIPTION:Kasım 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1810,11 +2310,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-edonusum2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:e-Defter / e-Fatura Geçiş & Tasdik Son (2027 Yılı)
 DESCRIPTION:2027 yılı defter açılış tasdikleri ve e-Defter / e-Fatura geçiş başvurularının son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter / e-Fatura Geçiş & Tasdik Son
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter / e-Fatura Geçiş & Tasdik Son
@@ -1828,11 +2333,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Eylül 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Eylül 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-01-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -1846,11 +2356,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Eylül 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Eylül 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -1864,11 +2379,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Aralık 2026)
 DESCRIPTION:Aralık 2026 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -1882,11 +2402,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Aralık 2026 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Aralık 2026 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -1900,11 +2425,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Damga Vergisi Beyannamesi (Aralık 2026)
 DESCRIPTION:Aralık 2026 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -1918,11 +2448,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
 SUMMARY:KDV-1 Beyannamesi (Aralık 2026)
 DESCRIPTION:Aralık 2026 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -1936,11 +2471,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Aralık 2026)
 DESCRIPTION:Aralık 2026 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -1954,11 +2494,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-gekap4@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:GEKAP Beyannamesi (4. Dönem) (Ekim-Aralık 2026)
 DESCRIPTION:2026 yılı 4. dönem Geri Kazanım Katılım Payı (Poşet/Ambalaj) beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (4. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (4. Dönem)
@@ -1972,11 +2517,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-mtv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:MTV 1. Taksit Ödemesi (2027 Yılı)
 DESCRIPTION:2027 yılı Motorlu Taşıtlar Vergisi (MTV) 1. taksit son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-01-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: MTV 1. Taksit Ödemesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: MTV 1. Taksit Ödemesi
@@ -1990,11 +2540,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ekim 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ekim 2026 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2008,11 +2563,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Ekim 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Ekim 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-02-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2026,11 +2586,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-gecici4@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 SUMMARY:Geçici Vergi (4. Dönem) (Ekim-Aralık 2026)
 DESCRIPTION:2026 yılı 4. dönem (Ekim-Kasım-Aralık) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (4. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (4. Dönem)
@@ -2044,11 +2609,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ocak 2027)
 DESCRIPTION:Ocak 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2062,11 +2632,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ocak 2027)
 DESCRIPTION:Ocak 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -2080,11 +2655,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Damga Vergisi Beyannamesi (Ocak 2027)
 DESCRIPTION:Ocak 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2098,11 +2678,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:KDV-1 Beyannamesi (Ocak 2027)
 DESCRIPTION:Ocak 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2027-02-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2116,11 +2701,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ocak 2027)
 DESCRIPTION:Ocak 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-02-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2134,11 +2724,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Kasım 2026 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Kasım 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-03-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2152,11 +2747,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Kasım 2026 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Kasım 2026 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-03-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2170,11 +2770,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Şubat 2027)
 DESCRIPTION:Şubat 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2188,11 +2793,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Muhtasar & SGK (MUHSGK) (Şubat 2027)
 DESCRIPTION:Şubat 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -2206,11 +2816,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Damga Vergisi Beyannamesi (Şubat 2027)
 DESCRIPTION:Şubat 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2224,11 +2839,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
 SUMMARY:KDV-1 Beyannamesi (Şubat 2027)
 DESCRIPTION:Şubat 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2027-03-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2242,11 +2862,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Şubat 2027)
 DESCRIPTION:Şubat 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2260,11 +2885,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:Yıllık Gelir Vergisi (1. Taksit) (2026 Yılı)
 DESCRIPTION:2026 takvim yılına ait Yıllık Gelir Vergisi beyanı ve 1. taksit ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Gelir Vergisi (1. Taksit)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Gelir Vergisi (1. Taksit)
@@ -2278,11 +2908,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Aralık 2026 (Aylık) + Ekim-Aralık 2026 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Aralık 2026 (Aylık) + Ekim-Aralık 2026 (3 Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-04-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2296,11 +2931,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Mart 2027)
 DESCRIPTION:Mart 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-04-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2314,11 +2954,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Mart 2027 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Mart 2027 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -2332,11 +2977,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
 SUMMARY:Damga Vergisi Beyannamesi (Mart 2027)
 DESCRIPTION:Mart 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2350,11 +3000,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270428
 DTEND;VALUE=DATE:20270429
 SUMMARY:KDV-1 Beyannamesi (Mart 2027)
 DESCRIPTION:Mart 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2368,11 +3023,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Mart 2027)
 DESCRIPTION:Mart 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2386,11 +3046,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Kurumlar Vergisi Beyannamesi (2026 Yılı)
 DESCRIPTION:2026 hesap dönemine ait Kurumlar Vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Kurumlar Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Kurumlar Vergisi Beyannamesi
@@ -2404,11 +3069,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-gekap1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:GEKAP Beyannamesi (1. Dönem) (Ocak-Mart 2027)
 DESCRIPTION:2027 yılı 1. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (1. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (1. Dönem)
@@ -2422,11 +3092,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ocak 2027 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ocak 2027 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2440,11 +3115,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Aralık 2026 & Ocak 2027 (Aylık) + Ekim-Aralık 2026 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Aralık 2026 & Ocak 2027 (Aylık) + Ekim-Aralık 2026 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2458,11 +3138,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-gecici1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270521
 SUMMARY:Geçici Vergi (1. Dönem) (Ocak-Mart 2027)
 DESCRIPTION:2027 yılı 1. dönem (Ocak-Şubat-Mart) Geçici Vergi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-05-17 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (1. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (1. Dönem)
@@ -2476,11 +3161,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270526
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Nisan 2027)
 DESCRIPTION:Nisan 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2494,11 +3184,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:Muhtasar & SGK (MUHSGK) (Nisan 2027)
 DESCRIPTION:Nisan 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -2512,11 +3207,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270527
 SUMMARY:Damga Vergisi Beyannamesi (Nisan 2027)
 DESCRIPTION:Nisan 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2530,11 +3230,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
 SUMMARY:KDV-1 Beyannamesi (Nisan 2027)
 DESCRIPTION:Nisan 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2548,11 +3253,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Nisan 2027)
 DESCRIPTION:Nisan 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2566,11 +3276,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-emlak1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
 SUMMARY:Emlak Vergisi 1. Taksit (2027 Yılı)
 DESCRIPTION:2027 yılı Emlak Vergisi ve Çevre Temizlik Vergisi 1. taksit son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Emlak Vergisi 1. Taksit
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Emlak Vergisi 1. Taksit
@@ -2584,11 +3299,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Şubat 2027 (Aylık) + Ocak-Mart 2027 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Şubat 2027 (Aylık) + Ocak-Mart 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2602,11 +3322,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Şubat 2027 (Aylık) + Ocak-Mart 2027 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Şubat 2027 (Aylık) + Ocak-Mart 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2620,11 +3345,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Mayıs 2027)
 DESCRIPTION:Mayıs 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2638,11 +3368,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:Muhtasar & SGK (MUHSGK) (Mayıs 2027)
 DESCRIPTION:Mayıs 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2027-06-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -2656,11 +3391,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:Damga Vergisi Beyannamesi (Mayıs 2027)
 DESCRIPTION:Mayıs 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-06-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2674,11 +3414,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:KDV-1 Beyannamesi (Mayıs 2027)
 DESCRIPTION:Mayıs 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2692,11 +3437,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Mayıs 2027)
 DESCRIPTION:Mayıs 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2710,11 +3460,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-06-edonusum1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270630
 DTEND;VALUE=DATE:20270701
 SUMMARY:e-Fatura / e-Defter Geçiş Başvuru (2027 Ara Dönem)
 DESCRIPTION:Ciro haddini aşan mükellefler için e-Fatura / e-Arşiv / e-Defter zorunlu geçiş son başvuru günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Fatura / e-Defter Geçiş Başvuru
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Fatura / e-Defter Geçiş Başvuru
@@ -2728,11 +3483,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Mart 2027 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Mart 2027 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-07-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2746,11 +3506,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270714
 DTEND;VALUE=DATE:20270715
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Mart 2027 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Mart 2027 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2764,11 +3529,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Haziran 2027)
 DESCRIPTION:Haziran 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-07-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2782,11 +3552,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Haziran 2027 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Haziran 2027 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -2800,11 +3575,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
 SUMMARY:Damga Vergisi Beyannamesi (Haziran 2027)
 DESCRIPTION:Haziran 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -2818,11 +3598,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270728
 DTEND;VALUE=DATE:20270729
 SUMMARY:KDV-1 Beyannamesi (Haziran 2027)
 DESCRIPTION:Haziran 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -2836,11 +3621,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Haziran 2027)
 DESCRIPTION:Haziran 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-07-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -2854,11 +3644,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-gelir2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:Yıllık Gelir Vergisi (2. Taksit) (2026 Yılı)
 DESCRIPTION:2026 yılı Yıllık Gelir Vergisi 2. taksit ödemesi. [Tatil/Hafta sonu nedeniyle 2027-07-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Gelir Vergisi (2. Taksit)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Gelir Vergisi (2. Taksit)
@@ -2872,11 +3667,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-gekap2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:GEKAP Beyannamesi (2. Dönem) (Nisan-Haziran 2027)
 DESCRIPTION:2027 yılı 2. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-07-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (2. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (2. Dönem)
@@ -2890,11 +3690,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-07-mtv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:MTV 2. Taksit Ödemesi (2027 Yılı)
 DESCRIPTION:2027 yılı Motorlu Taşıtlar Vergisi (MTV) 2. taksit son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-07-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: MTV 2. Taksit Ödemesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: MTV 2. Taksit Ödemesi
@@ -2908,11 +3713,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270810
 DTEND;VALUE=DATE:20270811
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Nisan 2027 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Nisan 2027 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -2926,11 +3736,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Nisan 2027 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Nisan 2027 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-08-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -2944,11 +3759,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-gecici2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 SUMMARY:Geçici Vergi (2. Dönem) (Nisan-Haziran 2027)
 DESCRIPTION:2027 yılı 2. dönem (Nisan-Mayıs-Haziran) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (2. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (2. Dönem)
@@ -2962,11 +3782,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270825
 DTEND;VALUE=DATE:20270826
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Temmuz 2027)
 DESCRIPTION:Temmuz 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -2980,11 +3805,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270826
 DTEND;VALUE=DATE:20270827
 SUMMARY:Muhtasar & SGK (MUHSGK) (Temmuz 2027)
 DESCRIPTION:Temmuz 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -2998,11 +3828,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270826
 DTEND;VALUE=DATE:20270827
 SUMMARY:Damga Vergisi Beyannamesi (Temmuz 2027)
 DESCRIPTION:Temmuz 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -3016,11 +3851,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:KDV-1 Beyannamesi (Temmuz 2027)
 DESCRIPTION:Temmuz 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2027-08-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -3034,11 +3874,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-08-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Temmuz 2027)
 DESCRIPTION:Temmuz 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -3052,11 +3897,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270910
 DTEND;VALUE=DATE:20270911
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Mayıs 2027 (Aylık) + Nisan-Haziran 2027 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Mayıs 2027 (Aylık) + Nisan-Haziran 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -3070,11 +3920,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Mayıs 2027 (Aylık) + Nisan-Haziran 2027 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Mayıs 2027 (Aylık) + Nisan-Haziran 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -3088,11 +3943,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20270928
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ağustos 2027)
 DESCRIPTION:Ağustos 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-09-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -3106,11 +3966,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20270928
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ağustos 2027)
 DESCRIPTION:Ağustos 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2027-09-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -3124,11 +3989,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20270928
 SUMMARY:Damga Vergisi Beyannamesi (Ağustos 2027)
 DESCRIPTION:Ağustos 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-09-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -3142,11 +4012,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:KDV-1 Beyannamesi (Ağustos 2027)
 DESCRIPTION:Ağustos 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -3160,11 +4035,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-09-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20270930
 DTEND;VALUE=DATE:20271001
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ağustos 2027)
 DESCRIPTION:Ağustos 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -3178,11 +4058,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Haziran 2027 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Haziran 2027 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-10-10 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -3196,11 +4081,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271014
 DTEND;VALUE=DATE:20271015
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Haziran 2027 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Haziran 2027 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -3214,11 +4104,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271026
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Eylül 2027)
 DESCRIPTION:Eylül 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -3232,11 +4127,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
 SUMMARY:Muhtasar & SGK (Aylık + 3 Aylık) (Eylül 2027 + Önceki 3 Aylık Dönem)
 DESCRIPTION:Eylül 2027 aylık ve önceki 3 aylık dönem Muhtasar-Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (Aylık + 3 Aylık)
@@ -3250,11 +4150,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
 SUMMARY:Damga Vergisi Beyannamesi (Eylül 2027)
 DESCRIPTION:Eylül 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -3268,11 +4173,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
 SUMMARY:KDV-1 Beyannamesi (Eylül 2027)
 DESCRIPTION:Eylül 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -3286,11 +4196,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Eylül 2027)
 DESCRIPTION:Eylül 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü. [Tatil/Hafta sonu nedeniyle 2027-10-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -3304,11 +4219,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-10-gekap3@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
 SUMMARY:GEKAP Beyannamesi (3. Dönem) (Temmuz-Eylül 2027)
 DESCRIPTION:2027 yılı 3. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-10-31 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: GEKAP Beyannamesi (3. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: GEKAP Beyannamesi (3. Dönem)
@@ -3322,11 +4242,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271110
 DTEND;VALUE=DATE:20271111
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Temmuz 2027 (Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Temmuz 2027 (Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -3340,11 +4265,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271115
 DTEND;VALUE=DATE:20271116
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Temmuz 2027 (Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Temmuz 2027 (Aylık) e-Defter ve berat yükleme son günü. [Tatil/Hafta sonu nedeniyle 2027-11-14 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -3358,11 +4288,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-gecici3@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 SUMMARY:Geçici Vergi (3. Dönem) (Temmuz-Eylül 2027)
 DESCRIPTION:2027 yılı 3. dönem (Temmuz-Ağustos-Eylül) Geçici Vergi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Geçici Vergi (3. Dönem)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Geçici Vergi (3. Dönem)
@@ -3376,11 +4311,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271125
 DTEND;VALUE=DATE:20271126
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Ekim 2027)
 DESCRIPTION:Ekim 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -3394,11 +4334,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Muhtasar & SGK (MUHSGK) (Ekim 2027)
 DESCRIPTION:Ekim 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -3412,11 +4357,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
 SUMMARY:Damga Vergisi Beyannamesi (Ekim 2027)
 DESCRIPTION:Ekim 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -3430,11 +4380,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271129
 DTEND;VALUE=DATE:20271130
 SUMMARY:KDV-1 Beyannamesi (Ekim 2027)
 DESCRIPTION:Ekim 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi. [Tatil/Hafta sonu nedeniyle 2027-11-28 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -3448,11 +4403,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Ekim 2027)
 DESCRIPTION:Ekim 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -3466,11 +4426,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-emlak2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
 SUMMARY:Emlak Vergisi 2. Taksit (2027 Yılı)
 DESCRIPTION:2027 yılı Emlak Vergisi ve Çevre Temizlik Vergisi 2. taksit son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Emlak Vergisi 2. Taksit
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Emlak Vergisi 2. Taksit
@@ -3484,11 +4449,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-edefter-gelir@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271210
 DTEND;VALUE=DATE:20271211
 SUMMARY:e-Defter Berat (Gelir Vergisi) (Ağustos 2027 (Aylık) + Temmuz-Eylül 2027 (3 Aylık))
 DESCRIPTION:Gelir vergisi mükellefleri için Ağustos 2027 (Aylık) + Temmuz-Eylül 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Gelir Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Gelir Vergisi)
@@ -3502,11 +4472,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-edefter-kurumlar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271214
 DTEND;VALUE=DATE:20271215
 SUMMARY:e-Defter Berat (Kurumlar Vergisi) (Ağustos 2027 (Aylık) + Temmuz-Eylül 2027 (3 Aylık))
 DESCRIPTION:Kurumlar vergisi (Ltd./A.Ş.) mükellefleri için Ağustos 2027 (Aylık) + Temmuz-Eylül 2027 (3 Aylık) e-Defter ve berat yükleme son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter Berat (Kurumlar Vergisi)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter Berat (Kurumlar Vergisi)
@@ -3520,11 +4495,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-tasdik@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271215
 DTEND;VALUE=DATE:20271216
 SUMMARY:Yıllık Defter Tasdik Hatırlatma (2028 Yılı)
 DESCRIPTION:2028 yılı için fiziki defter açılış tasdikleri ve e-Defter geçiş hazırlık kontrolü (son gün 31 Aralık).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Yıllık Defter Tasdik Hatırlatma
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Yıllık Defter Tasdik Hatırlatma
@@ -3538,11 +4518,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-kdv2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271228
 SUMMARY:KDV-2 Beyannamesi (Tevkifat) (Kasım 2027)
 DESCRIPTION:Kasım 2027 dönemine ait sorumlu sıfatıyla 2 No.lu KDV beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-12-25 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-2 Beyannamesi (Tevkifat)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-2 Beyannamesi (Tevkifat)
@@ -3556,11 +4541,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-muhtasar@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271228
 SUMMARY:Muhtasar & SGK (MUHSGK) (Kasım 2027)
 DESCRIPTION:Kasım 2027 dönemine ait Muhtasar ve Prim Hizmet Beyannamesi verilmesi ve stopaj ödemesi. [Tatil/Hafta sonu nedeniyle 2027-12-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Muhtasar & SGK (MUHSGK)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Muhtasar & SGK (MUHSGK)
@@ -3574,11 +4564,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-damga@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271228
 SUMMARY:Damga Vergisi Beyannamesi (Kasım 2027)
 DESCRIPTION:Kasım 2027 dönemine ait sürekli damga vergisi beyanı ve ödemesi. [Tatil/Hafta sonu nedeniyle 2027-12-26 tarihinden kaydı]
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: Damga Vergisi Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: Damga Vergisi Beyannamesi
@@ -3592,11 +4587,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-kdv1@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271228
 DTEND;VALUE=DATE:20271229
 SUMMARY:KDV-1 Beyannamesi (Kasım 2027)
 DESCRIPTION:Kasım 2027 dönemine ait 1 No.lu KDV beyannamesinin verilmesi ve ödenmesi.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: KDV-1 Beyannamesi
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: KDV-1 Beyannamesi
@@ -3610,11 +4610,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-sgk-odeme@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:SGK Prim Ödemesi (Son Gün) (Kasım 2027)
 DESCRIPTION:Kasım 2027 dönemine ait 4/a (SSK) işveren ve 4/b (Bağ-Kur) primlerinin son ödeme günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: SGK Prim Ödemesi (Son Gün)
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: SGK Prim Ödemesi (Son Gün)
@@ -3628,11 +4633,16 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-12-edonusum2@malitakvim.vercel.app
-DTSTAMP:20261220T111921Z
+DTSTAMP:20261220T115009Z
 DTSTART;VALUE=DATE:20271231
 DTEND;VALUE=DATE:20280101
 SUMMARY:e-Defter / e-Fatura Geçiş & Tasdik Son (2028 Yılı)
 DESCRIPTION:2028 yılı defter açılış tasdikleri ve e-Defter / e-Fatura geçiş başvurularının son günü.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:1 hafta kaldı: e-Defter / e-Fatura Geçiş & Tasdik Son
+TRIGGER:-P7DT15H
+END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:3 gün kaldı: e-Defter / e-Fatura Geçiş & Tasdik Son

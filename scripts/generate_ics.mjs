@@ -96,6 +96,11 @@ function main() {
     lines.push(`DESCRIPTION:${escapeIcsText(desc)}`);
     lines.push('BEGIN:VALARM');
     lines.push('ACTION:DISPLAY');
+    lines.push(`DESCRIPTION:${escapeIcsText('1 hafta kaldı: ' + ev.title)}`);
+    lines.push('TRIGGER:-P7DT15H');
+    lines.push('END:VALARM');
+    lines.push('BEGIN:VALARM');
+    lines.push('ACTION:DISPLAY');
     lines.push(`DESCRIPTION:${escapeIcsText('3 gün kaldı: ' + ev.title)}`);
     lines.push('TRIGGER:-P3DT15H');
     lines.push('END:VALARM');
