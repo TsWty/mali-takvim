@@ -3,86 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Mali Takvim — SMMM Asistanı</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Mali Takvim</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <span class="brand-icon">₺</span>
-        <div>
-          <h1>Mali Takvim</h1>
-          <p id="todayLabel" class="subtitle">Yükleniyor...</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button id="btnSyncGib" class="icon-btn" title="GİB Uzatmalarını Kontrol Et" aria-label="GİB Güncelle">
-          🔄
+  <!-- Google Calendar Tarzı Üst Bar -->
+  <header class="gcal-header">
+    <div class="gcal-header-inner">
+      <div class="gcal-left">
+        <button id="btnPrevMonth" class="icon-btn" aria-label="Önceki Ay" title="Önceki Ay">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <button id="btnSettings" class="icon-btn" title="Ayarlar" aria-label="Ayarlar">
-          ⚙️
+        <h1 id="currentMonthLabel" class="month-title">Aralık 2026</h1>
+        <button id="btnNextMonth" class="icon-btn" aria-label="Sonraki Ay" title="Sonraki Ay">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="gcal-right">
+        <!-- Google Calendar'daki "Bugün" ikonu (içinde gün sayısı yazar) -->
+        <button id="btnToday" class="today-icon-btn" aria-label="Bugüne Git" title="Bugüne Git">
+          <span id="todayIconNum">20</span>
+        </button>
+
+        <button id="btnViewToggle" class="view-pill-btn" aria-label="Görünümü Değiştir" title="Ay / Ajanda Görünümü">
+          Ajanda
+        </button>
+
+        <button id="btnSyncGib" class="icon-btn" aria-label="GİB Uzatmalarını Kontrol Et" title="GİB Güncelle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+
+        <button id="btnSettings" class="icon-btn" aria-label="Ayarlar" title="Ayarlar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
+
+    <!-- Aylık Akıllı Özet Şeridi -->
+    <div id="summaryStrip" class="summary-strip">
+      <span id="greetingText">Yükleniyor...</span>
+    </div>
   </header>
 
-  <main class="container">
-    <!-- Aylık Karşılama & Özet Kartı -->
-    <section id="greetingCard" class="greeting-card">
-      <div class="greeting-title" id="greetingTitle">Selam!</div>
-      <p class="greeting-text" id="greetingText">Takvim hazırlanıyor...</p>
-      <div class="stats-row" id="statsRow"></div>
-      <div class="quick-actions">
-        <button id="btnExportIcs" class="btn btn-primary">
-          📲 Telefon Takvimine Aktar (.ics)
-        </button>
+  <main class="gcal-main">
+    <!-- 1. AY GÖRÜNÜMÜ (Google Takvim Izgarası + Alt Gün Detayı) -->
+    <section id="monthViewSection" class="month-view">
+      <div class="weekdays-row">
+        <div>Pzt</div>
+        <div>Sal</div>
+        <div>Çar</div>
+        <div>Per</div>
+        <div>Cum</div>
+        <div class="weekend">Cmt</div>
+        <div class="weekend">Paz</div>
       </div>
+
+      <div id="calendarGrid" class="calendar-grid"></div>
+
+      <!-- Seçili Günün Alt Detay Paneli (Google Takvim Alt Çekmecesi Gibi) -->
+      <section class="day-agenda-panel">
+        <div class="day-agenda-header">
+          <h2 id="selectedDayTitle">20 Aralık Pazar</h2>
+          <span id="selectedDayBadge" class="day-badge"></span>
+        </div>
+        <div id="selectedDayEvents" class="day-events-list"></div>
+      </section>
     </section>
 
-    <!-- Ay Seçici -->
-    <section class="month-nav">
-      <button id="btnPrevMonth" class="nav-btn" aria-label="Önceki Ay">◀</button>
-      <div class="month-center">
-        <h2 id="currentMonthLabel">Aralık 2026</h2>
-        <button id="btnToday" class="link-btn hidden">Bugüne Dön</button>
-      </div>
-      <button id="btnNextMonth" class="nav-btn" aria-label="Sonraki Ay">▶</button>
+    <!-- 2. AJANDA (PROGRAM) GÖRÜNÜMÜ -->
+    <section id="agendaViewSection" class="agenda-view hidden">
+      <div id="agendaList" class="agenda-list"></div>
     </section>
 
-    <!-- Kategori Filtreleri -->
-    <section class="filters" aria-label="Vergi Türü Filtresi">
-      <button class="chip active" data-filter="all">Tümü</button>
-      <button class="chip" data-filter="kdv">KDV</button>
-      <button class="chip" data-filter="muhtasar">Muhtasar & SGK</button>
-      <button class="chip" data-filter="gecici">Geçici</button>
-      <button class="chip" data-filter="yillik">Gelir / Kurumlar</button>
-      <button class="chip" data-filter="edefter">e-Defter</button>
-    </section>
-
-    <!-- Takvim Kartları -->
-    <section id="eventsList" class="events-list" aria-live="polite"></section>
-
-    <!-- GİB Bilgi Çubuğu -->
-    <footer class="gib-footer">
-      <span id="gibSyncStatus">GİB uzatma durumu: Yerel takvim aktif</span>
+    <footer class="gcal-footer">
+      <span id="gibSyncStatus">Yerel takvim aktif</span>
       <a href="https://www.gib.gov.tr/vergi-takvimi" target="_blank" rel="noopener noreferrer">
-        GİB Resmi Sayfası ↗
+        GİB Vergi Takvimi ↗
       </a>
     </footer>
   </main>
+
+  <!-- Google Takvim Tarzı Yüzen Buton (FAB) -->
+  <button id="btnExportIcs" class="gcal-fab" title="Tüm Yılı Telefon Takvimine Aktar (.ics)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
+    <span>Telefona Aktar</span>
+  </button>
 
   <!-- Süre Uzatma Modalı -->
   <div id="extendModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="extendModalTitle">
     <div class="modal-backdrop"></div>
     <div class="modal-content">
-      <h3 id="extendModalTitle">GİB Süre Uzatımı Ekle</h3>
+      <h3 id="extendModalTitle">GİB Süre Uzatımı</h3>
       <p id="extendEventName" class="modal-desc"></p>
       <label class="field">
         <span>Yeni Son Tarih</span>
@@ -122,15 +140,14 @@
       <label class="field">
         <span>GİB Uzatma Beslemesi (JSON URL)</span>
         <input type="url" id="settingGibUrl" placeholder="./gib-uzatmalar.json" />
-        <small class="hint">Ücretsiz GitHub Actions / GitHub Pages JSON linki bağlanabilir.</small>
+        <small class="hint">Ücretsiz GitHub Actions / GitHub Pages JSON linki.</small>
       </label>
 
       <div class="install-box">
-        <strong>📱 Telefona Nasıl Yüklenir? (0 TL)</strong>
+        <strong>📱 Android Telefona Yükleme</strong>
         <ul>
-          <li><b>Android (Chrome):</b> Sağ üst menü (⋮) → <i>"Uygulamayı yükle"</i> veya <i>"Ana ekrana ekle"</i>.</li>
-          <li><b>iPhone (Safari):</b> Alt ortadaki Paylaş (□↑) → <i>"Ana Ekrana Ekle"</i>.</li>
-          <li><b>Bildirimler için:</b> Ana ekrandaki <i>"Telefon Takvimine Aktar (.ics)"</i> butonuna bir kez basın; tüm yılın son günleri alarm olarak telefon takviminize eklenir.</li>
+          <li>Sağ üst menü (⋮) → <b>"Uygulamayı yükle"</b> veya <b>"Ana ekrana ekle"</b>.</li>
+          <li><b>Bildirimler için:</b> Sağ alttaki <b>"Telefona Aktar"</b> butonuna bir kez basın; tüm yılın son günleri alarm olarak Google Takvim'e eklenir.</li>
         </ul>
       </div>
 
