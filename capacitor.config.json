@@ -1,0 +1,22 @@
+{
+  "appId": "com.malitakvim.app",
+  "appName": "Mali Takvim",
+  "webDir": "www",
+  "server": {
+    "url": "https://mali-takvim1.vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "mali-takvim1.vercel.app",
+      "*.vercel.app",
+      "raw.githubusercontent.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#0b57d0"
+    }
+  }
+}

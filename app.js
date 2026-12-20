@@ -98,6 +98,201 @@
   const elSettingOfficeIban = document.getElementById('settingOfficeIban');
   const elSettingGibUrl = document.getElementById('settingGibUrl');
   const elInputImportBackup = document.getElementById('inputImportBackup');
+  const elNativeNotifSection = document.getElementById('nativeNotifSection');
+  const elNativeNotifStatus = document.getElementById('nativeNotifStatus');
+  const elNativeNotifBanner = document.getElementById('nativeNotifBanner');
+  const elBtnResyncNotif = document.getElementById('btnResyncNotif');
+  const elBtnTestNotif = document.getElementById('btnTestNotif');
+
+  // Capacitor Native Android Local Notifications
+  const NOTIF_CHANNEL_ID = 'mali-takvim-alerts';
+
+  function getNativeNotifPlugin() {
+    return window.Capacitor
+      && typeof window.Capacitor.isNativePlatform === 'function'
+      && window.Capacitor.isNativePlatform()
+      && window.Capacitor.Plugins
+      && window.Capacitor.Plugins.LocalNotifications
+      ? window.Capacitor.Plugins.LocalNotifications
+      : null;
+  }
+
+  function notifIdFor(key) {
+    let hash = 0;
+    const s = String(key);
+    for (let i = 0; i < s.length; i++) {
+      hash = ((hash << 5) - hash) + s.charCodeAt(i);
+      hash |= 0;
+    }
+    return (Math.abs(hash) % 2000000000) + 1;
+  }
+
+  function makeLocalAt9(isoDate) {
+    const [y, m, d] = isoDate.split('-').map(Number);
+    return new Date(y, m - 1, d, 9, 0, 0, 0);
+  }
+
+  async function syncNativeNotifications(requestIfPrompt = false) {
+    const plugin = getNativeNotifPlugin();
+    if (!plugin) return;
+
+    if (elNativeNotifSection) elNativeNotifSection.classList.remove('hidden');
+    if (elNativeNotifBanner) elNativeNotifBanner.classList.remove('hidden');
+
+    try {
+      try {
+        await plugin.createChannel({
+          id: NOTIF_CHANNEL_ID,
+          name: 'Mali Takvim Hatırlatmaları',
+          description: 'Vergi, SGK, e-Defter son gün ve aylık özet bildirimleri',
+          importance: 4,
+          visibility: 1
+        });
+      } catch {
+        // Channel creation may already exist or fail on older Android versions
+      }
+
+      let perm = await plugin.checkPermissions();
+      if (perm.display !== 'granted' && requestIfPrompt) {
+        perm = await plugin.requestPermissions();
+      }
+      if (perm.display !== 'granted') {
+        if (elNativeNotifStatus) {
+          elNativeNotifStatus.textContent = 'Bildirim izni verilmedi. Açmak için "Bildirimleri Yenile"ye basın.';
+        }
+        return;
+      }
+
+      // Önceki bekleyen bildirimleri temizle
+      try {
+        const pending = await plugin.getPending();
+        if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
+          await plugin.cancel({
+            notifications: pending.notifications.map((n) => ({ id: n.id }))
+          });
+        }
+      } catch {
+        // ignore cancel errors
+      }
+
+      const now = new Date();
+      const horizon = new Date(now.getTime() + 60 * 24 * 60 * 60 * 1000);
+      const candidates = [];
+
+      // 1. Önümüzdeki 2 ayın 1'inde sabah 09:00 aylık özet bildirimi
+      for (let offset = 1; offset <= 2; offset++) {
+        const firstDay = new Date(now.getFullYear(), now.getMonth() + offset, 1, 9, 0, 0, 0);
+        if (firstDay > now && firstDay <= horizon) {
+          const y = firstDay.getFullYear();
+          const m = firstDay.getMonth() + 1;
+          const mEvents = getMonthEvents(y, m).filter((e) => !e.isCustomNote && !state.completed[e.id]);
+          if (mEvents.length > 0) {
+            const firstEv = mEvents[0];
+            candidates.push({
+              id: notifIdFor(`month-${y}-${m}`),
+              title: `Selam! ${MONTH_NAMES_TR[m - 1]} ${y} Mali Takvimi`,
+              body: `Bu ay ${mEvents.length} kritik tarih var. En yakın: ${formatShortDateTR(firstEv.dueDate)} ${shortPillName(firstEv)}.`,
+              channelId: NOTIF_CHANNEL_ID,
+              schedule: { at: firstDay, allowWhileIdle: true }
+            });
+          }
+        }
+      }
+
+      // 2. Önümüzdeki 60 gündeki resmi son günler ve kişisel notlar
+      const years = [now.getFullYear(), now.getFullYear() + 1];
+      const seenEv = new Set();
+      const allEvents = [];
+      for (const y of years) {
+        for (const ev of getYearEvents(y)) {
+          if (!seenEv.has(ev.id)) {
+            seenEv.add(ev.id);
+            allEvents.push(ev);
+          }
+        }
+      }
+
+      for (const ev of allEvents) {
+        if (state.completed[ev.id]) continue;
+        const dueAt = makeLocalAt9(ev.dueDate);
+        if (ev.isCustomNote) {
+          if (dueAt > now && dueAt <= horizon) {
+            candidates.push({
+              id: notifIdFor(`note-${ev.id}`),
+              title: `📝 Hatırlatma: ${ev.title}`,
+              body: ev.description || `${formatShortDateTR(ev.dueDate)} tarihli notunuz.`,
+              channelId: NOTIF_CHANNEL_ID,
+              schedule: { at: dueAt, allowWhileIdle: true }
+            });
+          }
+        } else {
+          // 3 gün önce sabah 09:00
+          const threeDaysBefore = new Date(dueAt.getTime() - 3 * 24 * 60 * 60 * 1000);
+          if (threeDaysBefore > now && threeDaysBefore <= horizon) {
+            candidates.push({
+              id: notifIdFor(`pre3-${ev.id}`),
+              title: `⏳ 3 Gün Kaldı: ${ev.title}`,
+              body: `${ev.periodLabel} · Son gün: ${formatShortDateTR(ev.dueDate)}`,
+              channelId: NOTIF_CHANNEL_ID,
+              schedule: { at: threeDaysBefore, allowWhileIdle: true }
+            });
+          }
+          // Son gün sabah 09:00
+          if (dueAt > now && dueAt <= horizon) {
+            candidates.push({
+              id: notifIdFor(`due-${ev.id}`),
+              title: `🚨 BUGÜN SON GÜN: ${ev.title}`,
+              body: `${ev.periodLabel} beyan/ödeme işlemini unutmayın.`,
+              channelId: NOTIF_CHANNEL_ID,
+              schedule: { at: dueAt, allowWhileIdle: true }
+            });
+          }
+        }
+      }
+
+      // En yakın 45 bildirimi planla (Android OEM limitlerine saygılı)
+      candidates.sort((a, b) => a.schedule.at - b.schedule.at);
+      const batch = candidates.slice(0, 45);
+      if (batch.length > 0) {
+        await plugin.schedule({ notifications: batch });
+      }
+
+      if (elNativeNotifStatus) {
+        elNativeNotifStatus.textContent = `Bildirimler aktif (${batch.length} hatırlatma planlandı — önümüzdeki 60 gün).`;
+      }
+    } catch {
+      if (elNativeNotifStatus) {
+        elNativeNotifStatus.textContent = 'Bildirimler planlanırken bir sorun oluştu.';
+      }
+    }
+  }
+
+  async function sendTestNotification() {
+    const plugin = getNativeNotifPlugin();
+    if (!plugin) return;
+    try {
+      let perm = await plugin.checkPermissions();
+      if (perm.display !== 'granted') {
+        perm = await plugin.requestPermissions();
+      }
+      if (perm.display !== 'granted') {
+        showToast('Bildirim izni verilmedi.');
+        return;
+      }
+      await plugin.schedule({
+        notifications: [{
+          id: notifIdFor(`test-${Date.now()}`),
+          title: '✅ Mali Takvim Bildirim Testi',
+          body: 'Harika! Vergi ve e-Defter bildirimleri telefonunuzda sorunsuz çalışıyor.',
+          channelId: NOTIF_CHANNEL_ID,
+          schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
+        }]
+      });
+      showToast('Test bildirimi 5 saniye içinde gelecek!');
+    } catch {
+      showToast('Test bildirimi gönderilemedi.');
+    }
+  }
 
   function loadJSON(key, fallback) {
     try {
@@ -748,6 +943,7 @@
     const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     elGibSyncStatus.textContent = `Otomatik kontrol: ${timeStr} (${extCount} uzatma · ${notices.length} duyuru)`;
     renderAll();
+    syncNativeNotifications(false);
 
     if (!silent) {
       showToast(
@@ -857,6 +1053,7 @@
       else state.completed[id] = true;
       saveJSON(STORAGE_KEYS.COMPLETED, state.completed);
       renderAll();
+      syncNativeNotifications(false);
     } else if (action === 'whatsapp') {
       const ev = findEventById(id);
       if (ev) openWhatsAppModal(ev);
@@ -891,6 +1088,7 @@
     state.viewMonth = m;
     elExtendModal.classList.add('hidden');
     renderAll();
+    syncNativeNotifications(false);
     showToast('Süre uzatımı kaydedildi.');
   });
 
@@ -900,6 +1098,7 @@
     saveJSON(STORAGE_KEYS.LOCAL_OVERRIDES, state.localOverrides);
     elExtendModal.classList.add('hidden');
     renderAll();
+    syncNativeNotifications(false);
     showToast('Varsayılan tarihe dönüldü.');
   });
 
@@ -947,6 +1146,7 @@
     state.viewMonth = m;
     elNoteModal.classList.add('hidden');
     renderAll();
+    syncNativeNotifications(false);
     showToast('Not kaydedildi.');
   });
 
@@ -958,6 +1158,7 @@
     saveJSON(STORAGE_KEYS.COMPLETED, state.completed);
     elNoteModal.classList.add('hidden');
     renderAll();
+    syncNativeNotifications(false);
     showToast('Not silindi.');
   });
 
@@ -987,6 +1188,7 @@
     saveJSON(STORAGE_KEYS.SETTINGS, state.settings);
     elSettingsModal.classList.add('hidden');
     renderAll();
+    syncNativeNotifications(false);
     showToast('Ayarlar kaydedildi.');
     syncGibExtensions(true, true);
   });
@@ -994,6 +1196,15 @@
   // Backup buttons
   document.getElementById('btnExportBackup').addEventListener('click', exportBackupJSON);
   document.getElementById('btnImportBackup').addEventListener('click', () => elInputImportBackup.click());
+  if (elBtnResyncNotif) {
+    elBtnResyncNotif.addEventListener('click', async () => {
+      await syncNativeNotifications(true);
+      showToast('Bildirimler güncellendi!');
+    });
+  }
+  if (elBtnTestNotif) {
+    elBtnTestNotif.addEventListener('click', sendTestNotification);
+  }
   elInputImportBackup.addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (file) importBackupJSON(file);
@@ -1031,5 +1242,6 @@
   }
 
   renderAll();
+  syncNativeNotifications(true);
   syncGibExtensions(true, true);
 })();

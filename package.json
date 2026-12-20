@@ -1,0 +1,17 @@
+{
+  "name": "mali-takvim",
+  "version": "1.0.0",
+  "description": "SMMM Mali Takvim — Gerçek Android Uygulaması (Capacitor + Yerel Bildirimler)",
+  "scripts": {
+    "prepare:www": "node scripts/prepare_www.mjs"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.6.11",
+    "@capacitor/android": "7.6.11",
+    "@capacitor/local-notifications": "7.0.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/assets": "3.0.5"
+  }
+}

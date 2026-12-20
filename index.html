@@ -121,6 +121,11 @@
       <h3 id="calendarSyncTitle">Telefon Takvimine Bağla</h3>
       <p class="modal-desc">GİB süre uzatımları otomatik olarak telefon takviminize de yansısın.</p>
 
+      <div id="nativeNotifBanner" class="sync-option-card success-card hidden">
+        <div class="sync-option-title">✅ Android Yerel Bildirimler Aktif</div>
+        <p class="sync-option-desc">Ay başında, son günden 3 gün önce ve son gün sabah 09:00'da doğrudan Mali Takvim uygulamasından bildirim alırsınız.</p>
+      </div>
+
       <div class="sync-option-card primary-card">
         <div class="sync-option-title">🔄 Canlı Takvime Abone Ol (Önerilen)</div>
         <p class="sync-option-desc">Google Takvim'e bir kez eklersiniz. Her 4 saatte bir GİB kontrolü yapılır, tarih değişirse telefonunuz otomatik güncellenir.</p>
@@ -313,6 +318,15 @@
           <span>IBAN (Ücret hatırlatmalarında eklenir)</span>
           <input type="text" id="settingOfficeIban" placeholder="TR00 0000 0000 0000 0000 0000 00" />
         </label>
+      </div>
+
+      <div id="nativeNotifSection" class="settings-section hidden">
+        <div class="settings-section-title">🔔 Android Yerel Bildirimler</div>
+        <p id="nativeNotifStatus" class="hint" style="margin-bottom: 8px;">Bildirim durumu kontrol ediliyor...</p>
+        <div class="backup-row">
+          <button id="btnResyncNotif" class="btn btn-tonal" type="button">Bildirimleri Yenile</button>
+          <button id="btnTestNotif" class="btn btn-primary" type="button">🔔 Test Bildirimi (5 sn)</button>
+        </div>
       </div>
 
       <div class="settings-section">

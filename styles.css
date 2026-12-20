@@ -835,6 +835,11 @@ body {
   color: var(--md-sys-color-on-primary-container);
 }
 
+.sync-option-card.success-card {
+  background: var(--md-sys-color-success-container);
+  color: var(--md-sys-color-on-success-container);
+}
+
 .sync-option-title {
   font-family: var(--md-sys-typescale-display-font);
   font-size: 0.95rem;
