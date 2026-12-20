@@ -53,7 +53,6 @@
 
   // DOM Elements
   const elCurrentMonthLabel = document.getElementById('currentMonthLabel');
-  const elTodayIconNum = document.getElementById('todayIconNum');
   const elBtnViewToggle = document.getElementById('btnViewToggle');
   const elGreetingText = document.getElementById('greetingText');
   const elGibAlertBanner = document.getElementById('gibAlertBanner');
@@ -219,7 +218,7 @@
           if (dueAt > now && dueAt <= horizon) {
             candidates.push({
               id: notifIdFor(`note-${ev.id}`),
-              title: `📝 Hatırlatma: ${ev.title}`,
+              title: `Hatırlatma: ${ev.title}`,
               body: ev.description || `${formatShortDateTR(ev.dueDate)} tarihli notunuz.`,
               channelId: NOTIF_CHANNEL_ID,
               schedule: { at: dueAt, allowWhileIdle: true }
@@ -231,7 +230,7 @@
           if (threeDaysBefore > now && threeDaysBefore <= horizon) {
             candidates.push({
               id: notifIdFor(`pre3-${ev.id}`),
-              title: `⏳ 3 Gün Kaldı: ${ev.title}`,
+              title: `3 Gün Kaldı: ${ev.title}`,
               body: `${ev.periodLabel} · Son gün: ${formatShortDateTR(ev.dueDate)}`,
               channelId: NOTIF_CHANNEL_ID,
               schedule: { at: threeDaysBefore, allowWhileIdle: true }
@@ -241,7 +240,7 @@
           if (dueAt > now && dueAt <= horizon) {
             candidates.push({
               id: notifIdFor(`due-${ev.id}`),
-              title: `🚨 BUGÜN SON GÜN: ${ev.title}`,
+              title: `BUGÜN SON GÜN: ${ev.title}`,
               body: `${ev.periodLabel} beyan/ödeme işlemini unutmayın.`,
               channelId: NOTIF_CHANNEL_ID,
               schedule: { at: dueAt, allowWhileIdle: true }
@@ -282,7 +281,7 @@
       await plugin.schedule({
         notifications: [{
           id: notifIdFor(`test-${Date.now()}`),
-          title: '✅ Mali Takvim Bildirim Testi',
+          title: 'Mali Takvim Bildirim Testi',
           body: 'Harika! Vergi ve e-Defter bildirimleri telefonunuzda sorunsuz çalışıyor.',
           channelId: NOTIF_CHANNEL_ID,
           schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
@@ -317,6 +316,46 @@
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => elToast.classList.add('hidden'), 3200);
   }
+
+  // Modal & Android Back Button (popstate) management
+  const ALL_MODALS = [
+    elCalendarSyncModal,
+    elGibNoticesModal,
+    elExtendModal,
+    elWhatsappModal,
+    elNoteModal,
+    elMonthSummaryModal,
+    elSettingsModal
+  ];
+  let modalHistoryActive = false;
+
+  function openModal(el) {
+    if (!el) return;
+    const anyOpen = ALL_MODALS.some((m) => m && !m.classList.contains('hidden'));
+    el.classList.remove('hidden');
+    if (!anyOpen && !modalHistoryActive) {
+      history.pushState({ maliModal: true }, '');
+      modalHistoryActive = true;
+    }
+  }
+
+  function closeAllModals(fromPopstate = false) {
+    ALL_MODALS.forEach((m) => m && m.classList.add('hidden'));
+    if (modalHistoryActive) {
+      modalHistoryActive = false;
+      if (!fromPopstate && history.state && history.state.maliModal) {
+        history.back();
+      }
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (ALL_MODALS.some((m) => m && !m.classList.contains('hidden'))) {
+      closeAllModals(true);
+    } else {
+      modalHistoryActive = false;
+    }
+  });
 
   function escapeHtml(str) {
     return String(str)
@@ -408,13 +447,13 @@
     const upcoming = pending.filter((ev) => ev.dueDate > todayISO);
 
     if (dueToday.length > 0) {
-      elGreetingText.innerHTML = `🔴 <b>Bugün son gün:</b> ${dueToday.map((e) => shortPillName(e)).join(', ')}`;
+      elGreetingText.innerHTML = `<strong class="text-danger">Bugün son gün:</strong> ${dueToday.map((e) => shortPillName(e)).join(', ')}`;
     } else if (upcoming.length > 0) {
       const next = upcoming[0];
       const diff = daysBetween(todayISO, next.dueDate);
-      elGreetingText.innerHTML = `Selam! <b>${pending.length}</b> bekleyen · En yakın: <b>${formatShortDateTR(next.dueDate)} ${shortPillName(next)}</b> (${diff} gün)`;
+      elGreetingText.innerHTML = `Bu ay <b>${pending.length}</b> bekleyen · En yakın: <b>${formatShortDateTR(next.dueDate)} ${shortPillName(next)}</b> (${diff} gün)`;
     } else {
-      elGreetingText.innerHTML = `✅ ${MONTH_NAMES_TR[curMonth - 1]} ayındaki tüm işlemler tamamlandı.`;
+      elGreetingText.textContent = `${MONTH_NAMES_TR[curMonth - 1]} ayındaki tüm işlemler tamamlandı.`;
     }
 
     const extCount = Object.keys(state.remoteOverrides).length;
@@ -423,11 +462,11 @@
     if (extCount > 0) {
       elGibAlertBanner.classList.remove('hidden');
       elGibAlertBanner.classList.add('has-extension');
-      elGibAlertText.textContent = `🚨 GİB tarafından ${extCount} tarih uzatıldı (takvime otomatik işlendi)`;
+      elGibAlertText.textContent = `GİB tarafından ${extCount} tarih uzatıldı`;
     } else if (noticeCount > 0) {
       elGibAlertBanner.classList.remove('hidden');
       elGibAlertBanner.classList.remove('has-extension');
-      elGibAlertText.textContent = `📢 GİB kaynaklarında ${noticeCount} yeni uzatma/süre duyurusu var`;
+      elGibAlertText.textContent = `GİB kaynaklarında ${noticeCount} yeni duyuru var`;
     } else {
       elGibAlertBanner.classList.add('hidden');
     }
@@ -447,10 +486,10 @@
           ${ev.description ? `<div class="gcal-event-desc">${escapeHtml(ev.description)}</div>` : ''}
           <div class="gcal-card-actions">
             <button class="pill-action ${isDone ? 'done-active' : ''}" data-action="toggle-done" data-id="${ev.id}">
-              ${isDone ? '✓ Yapıldı' : '○ Yapıldı'}
+              ${isDone ? 'Yapıldı' : 'Yapıldı İşaretle'}
             </button>
             <button class="pill-action" data-action="edit-note" data-id="${ev.id}">
-              ✏️ Düzenle
+              Düzenle
             </button>
           </div>
         </article>
@@ -458,10 +497,10 @@
     }
 
     const shiftBanner = ev.shifted
-      ? `<div class="gcal-note shifted">📅 Normalde ${formatShortDateTR(ev.originalDate)} → ${escapeHtml(ev.shiftReason)} nedeniyle kaydı</div>`
+      ? `<div class="gcal-note shifted">Tatil kayması: Normalde ${formatShortDateTR(ev.originalDate)} → ${escapeHtml(ev.shiftReason)}</div>`
       : '';
     const extendBanner = ev.isExtended
-      ? `<div class="gcal-note extended">📢 GİB Uzatması: ${escapeHtml(ev.extensionNote)}</div>`
+      ? `<div class="gcal-note extended">GİB Uzatması: ${escapeHtml(ev.extensionNote)}</div>`
       : '';
 
     return `
@@ -476,13 +515,13 @@
         ${extendBanner}
         <div class="gcal-card-actions">
           <button class="pill-action ${isDone ? 'done-active' : ''}" data-action="toggle-done" data-id="${ev.id}">
-            ${isDone ? '✓ Tamamlandı' : '○ Tamamlandı'}
+            ${isDone ? 'Tamamlandı' : 'Tamamla'}
           </button>
           <button class="pill-action wa-btn" data-action="whatsapp" data-id="${ev.id}">
-            💬 Hatırlat
+            Hatırlat
           </button>
           <button class="pill-action" data-action="extend" data-id="${ev.id}">
-            ⏳ Süre Uzat
+            Süre Uzat
           </button>
         </div>
       </article>
@@ -563,7 +602,7 @@
 
     const holidayLabel = getOfficialHolidayLabel(iso);
     const holidayBanner = holidayLabel
-      ? `<div class="gcal-note holiday">🇹🇷 Resmi Tatil: <b>${escapeHtml(holidayLabel)}</b></div>`
+      ? `<div class="gcal-note holiday">Resmi Tatil: <b>${escapeHtml(holidayLabel)}</b></div>`
       : '';
 
     const dayEvents = eventsByDay[iso] || [];
@@ -609,7 +648,6 @@
   }
 
   function renderAll() {
-    elTodayIconNum.textContent = today.getDate();
     elCurrentMonthLabel.textContent = `${MONTH_NAMES_TR[state.viewMonth - 1]} ${state.viewYear}`;
     elBtnViewToggle.textContent = state.viewMode === 'month' ? 'Ajanda' : 'Takvim';
 
@@ -662,7 +700,7 @@
       const ov = state.remoteOverrides[id];
       blocks.push(`
         <div class="notice-item ext-item">
-          <div class="notice-source">🚨 Aktif Uzatma (${escapeHtml(id)})</div>
+          <div class="notice-source">Aktif Uzatma (${escapeHtml(id)})</div>
           <div class="notice-title">Yeni Son Gün: <b>${escapeHtml(formatDateTR(ov.newDate))}</b> — ${escapeHtml(ov.note || '')}</div>
         </div>
       `);
@@ -677,7 +715,7 @@
         <div class="notice-item">
           <div class="notice-source">${escapeHtml(safeSource)}</div>
           <div class="notice-title">${escapeHtml(safeTitle)}</div>
-          <a class="notice-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa Git ↗</a>
+          <a class="notice-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa Git</a>
         </div>
       `);
     });
@@ -687,12 +725,12 @@
     }
 
     elGibNoticesBody.innerHTML = blocks.join('');
-    elGibNoticesModal.classList.remove('hidden');
+    openModal(elGibNoticesModal);
   }
 
   function openCalendarSyncModal() {
     elLinkGoogleCalSubscribe.href = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(LIVE_ICS_URL)}`;
-    elCalendarSyncModal.classList.remove('hidden');
+    openModal(elCalendarSyncModal);
   }
 
   function openWhatsAppModal(ev) {
@@ -700,7 +738,7 @@
     elWhatsappEventMeta.textContent = `${ev.title} — Son gün: ${formatDateTR(ev.dueDate)}`;
     elWaIncludeFee.checked = false;
     elWaMessageInput.value = buildWhatsAppMessage(ev, false);
-    elWhatsappModal.classList.remove('hidden');
+    openModal(elWhatsappModal);
   }
 
   function openNoteModal(existingNote) {
@@ -719,7 +757,7 @@
       elNoteDescInput.value = '';
       elBtnDeleteNote.classList.add('hidden');
     }
-    elNoteModal.classList.remove('hidden');
+    openModal(elNoteModal);
   }
 
   function openMonthSummaryModal() {
@@ -738,7 +776,7 @@
         .map((ev) => {
           const isDone = Boolean(state.completed[ev.id]);
           const diff = daysBetween(todayISO, ev.dueDate);
-          const leftText = isDone ? '✓ Bitti' : diff === 0 ? 'Bugün!' : diff > 0 ? `${diff} gün` : 'Geçti';
+          const leftText = isDone ? 'Bitti' : diff === 0 ? 'Bugün' : diff > 0 ? `${diff} gün` : 'Geçti';
           return `
             <div class="summary-row ${isDone ? 'done' : ''}" data-jump-date="${ev.dueDate}">
               <span class="cat-dot cat-${ev.category}"></span>
@@ -750,7 +788,7 @@
         })
         .join('');
     }
-    elMonthSummaryModal.classList.remove('hidden');
+    openModal(elMonthSummaryModal);
   }
 
   function goPrevMonth() {
@@ -992,18 +1030,18 @@
   });
 
   document.getElementById('summaryStrip').addEventListener('click', openMonthSummaryModal);
-  document.getElementById('btnCloseSummary').addEventListener('click', () => elMonthSummaryModal.classList.add('hidden'));
+  document.getElementById('btnCloseSummary').addEventListener('click', () => closeAllModals(false));
 
   elGibAlertBanner.addEventListener('click', openGibNoticesModal);
   document.getElementById('btnOpenNoticesFooter').addEventListener('click', openGibNoticesModal);
-  document.getElementById('btnCloseGibNotices').addEventListener('click', () => elGibNoticesModal.classList.add('hidden'));
+  document.getElementById('btnCloseGibNotices').addEventListener('click', () => closeAllModals(false));
   document.getElementById('btnManualRecheckGib').addEventListener('click', async () => {
     await syncGibExtensions(false, true);
     openGibNoticesModal();
   });
 
   document.getElementById('btnOpenCalSync').addEventListener('click', openCalendarSyncModal);
-  document.getElementById('btnCloseCalSync').addEventListener('click', () => elCalendarSyncModal.classList.add('hidden'));
+  document.getElementById('btnCloseCalSync').addEventListener('click', () => closeAllModals(false));
   document.getElementById('btnExportIcs').addEventListener('click', exportYearToICS);
   document.getElementById('btnCopyLiveIcs').addEventListener('click', async () => {
     try {
@@ -1024,6 +1062,10 @@
     state.viewMonth = m;
     state.viewMode = 'month';
     elMonthSummaryModal.classList.add('hidden');
+    if (modalHistoryActive) {
+      modalHistoryActive = false;
+      if (history.state && history.state.maliModal) history.back();
+    }
     renderAll();
   });
 
@@ -1068,7 +1110,7 @@
       elExtendDateInput.value = ev.dueDate;
       elExtendNoteInput.value = ev.extensionNote || '';
       elBtnResetExtend.classList.toggle('hidden', !state.localOverrides[id]);
-      elExtendModal.classList.remove('hidden');
+      openModal(elExtendModal);
     }
   });
 
@@ -1102,13 +1144,13 @@
     showToast('Varsayılan tarihe dönüldü.');
   });
 
-  document.getElementById('btnCancelExtend').addEventListener('click', () => elExtendModal.classList.add('hidden'));
+  document.getElementById('btnCancelExtend').addEventListener('click', () => closeAllModals(false));
 
   // WhatsApp Modal
   elWaIncludeFee.addEventListener('change', () => {
     if (state.waEvent) elWaMessageInput.value = buildWhatsAppMessage(state.waEvent, elWaIncludeFee.checked);
   });
-  document.getElementById('btnWaClose').addEventListener('click', () => elWhatsappModal.classList.add('hidden'));
+  document.getElementById('btnWaClose').addEventListener('click', () => closeAllModals(false));
   document.getElementById('btnWaCopy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(elWaMessageInput.value);
@@ -1124,7 +1166,7 @@
   });
 
   // Note Modal
-  document.getElementById('btnCancelNote').addEventListener('click', () => elNoteModal.classList.add('hidden'));
+  document.getElementById('btnCancelNote').addEventListener('click', () => closeAllModals(false));
   document.getElementById('btnSaveNote').addEventListener('click', () => {
     const date = elNoteDateInput.value;
     const title = elNoteTitleInput.value.trim();
@@ -1170,10 +1212,10 @@
     elSettingOfficeName.value = state.settings.officeName || '';
     elSettingOfficeIban.value = state.settings.officeIban || '';
     elSettingGibUrl.value = state.settings.gibUrl || LIVE_GIB_URL;
-    elSettingsModal.classList.remove('hidden');
+    openModal(elSettingsModal);
   });
 
-  document.getElementById('btnCloseSettings').addEventListener('click', () => elSettingsModal.classList.add('hidden'));
+  document.getElementById('btnCloseSettings').addEventListener('click', () => closeAllModals(false));
   document.getElementById('btnSaveSettings').addEventListener('click', () => {
     const hiddenCategories = {};
     document.querySelectorAll('[data-cat-toggle]').forEach((cb) => {
@@ -1213,18 +1255,8 @@
 
   // Close all modals on backdrop tap
   document.querySelectorAll('.modal-backdrop').forEach((bd) => {
-    bd.addEventListener('click', () => {
-      elCalendarSyncModal.classList.add('hidden');
-      elGibNoticesModal.classList.add('hidden');
-      elExtendModal.classList.add('hidden');
-      elWhatsappModal.classList.add('hidden');
-      elNoteModal.classList.add('hidden');
-      elMonthSummaryModal.classList.add('hidden');
-      elSettingsModal.classList.add('hidden');
-    });
+    bd.addEventListener('click', () => closeAllModals(false));
   });
-
-  document.getElementById('btnSyncGib').addEventListener('click', () => syncGibExtensions(false, true));
 
   // Otomatik arka plan GİB kontrolleri (yenilemeye gerek kalmadan)
   document.addEventListener('visibilitychange', () => {

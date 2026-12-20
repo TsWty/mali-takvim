@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f8fafd" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,55 +16,39 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Material Design 3 Top App Bar -->
+  <!-- Material Design 3 Üst Çubuk (Temiz, sade, Android safe-area uyumlu) -->
   <header class="m3-header">
     <div class="m3-header-inner">
-      <div class="m3-left">
-        <button id="btnPrevMonth" class="m3-icon-btn" aria-label="Önceki Ay" title="Önceki Ay">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <h1 id="currentMonthLabel" class="month-title">Aralık 2026</h1>
-        <button id="btnNextMonth" class="m3-icon-btn" aria-label="Sonraki Ay" title="Sonraki Ay">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-
-      <div class="m3-right">
-        <button id="btnToday" class="today-icon-btn" aria-label="Bugüne Git" title="Bugüne Git">
-          <span id="todayIconNum">20</span>
-        </button>
-
-        <button id="btnViewToggle" class="m3-tonal-pill" aria-label="Görünümü Değiştir" title="Ay / Ajanda Görünümü">
-          Ajanda
-        </button>
-
-        <button id="btnSyncGib" class="m3-icon-btn" aria-label="GİB Uzatmalarını Kontrol Et" title="GİB Güncelle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        </button>
-
-        <button id="btnSettings" class="m3-icon-btn" aria-label="Ayarlar" title="Ayarlar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
+      <span class="brand-title">Mali Takvim</span>
+      <nav class="m3-right" aria-label="Hızlı eylemler">
+        <button id="btnToday" class="m3-tonal-pill" type="button">Bugün</button>
+        <button id="btnViewToggle" class="m3-tonal-pill" type="button">Ajanda</button>
+        <button id="btnSettings" class="m3-tonal-pill" type="button">Ayarlar</button>
+      </nav>
     </div>
 
-    <!-- Tıklanabilir M3 Aylık Özet Şeridi -->
     <div class="header-banners">
       <button id="summaryStrip" class="summary-strip" type="button" title="Bu ayın tüm özetini aç">
         <span id="greetingText">Yükleniyor...</span>
-        <span class="summary-strip-cta">Detay ▾</span>
+        <span class="summary-strip-cta">Detay</span>
       </button>
 
-      <!-- Otomatik GİB Süre Uzatımı / Duyuru Bandı -->
       <button id="gibAlertBanner" class="gib-alert-banner hidden" type="button">
-        <span id="gibAlertText">📢 GİB duyurusu tespit edildi</span>
-        <span class="gib-alert-cta">Duyuruları Gör ›</span>
+        <span id="gibAlertText">GİB duyurusu tespit edildi</span>
+        <span class="gib-alert-cta">Duyuruları Gör</span>
       </button>
     </div>
   </header>
 
   <main class="m3-main">
-    <!-- 1. AY GÖRÜNÜMÜ (Adaptif: Telefonda alt alta, tablet/masaüstünde 2 sütun) -->
+    <!-- Ayrı Ay Değiştirme Çubuğu (Android kenar geri hareketinden uzak, rahat dokunma) -->
+    <div class="month-bar" role="region" aria-label="Ay seçici">
+      <button id="btnPrevMonth" class="month-nav-btn" type="button">Önceki</button>
+      <h1 id="currentMonthLabel" class="month-title">Aralık 2026</h1>
+      <button id="btnNextMonth" class="month-nav-btn" type="button">Sonraki</button>
+    </div>
+
+    <!-- 1. AY GÖRÜNÜMÜ -->
     <section id="monthViewSection" class="month-view">
       <div class="calendar-surface">
         <div class="weekdays-row">
@@ -102,15 +86,14 @@
         <span id="gibSyncStatus">Otomatik GİB kontrolü aktif</span>
       </button>
       <a href="https://www.gib.gov.tr/vergi-takvimi" target="_blank" rel="noopener noreferrer">
-        GİB Vergi Takvimi ↗
+        GİB Vergi Takvimi
       </a>
     </footer>
   </main>
 
-  <!-- Material 3 Extended FAB (Canlı Takvim & Aktarım) -->
-  <button id="btnOpenCalSync" class="m3-fab" title="Canlı Takvim ve İndirme">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v4"/><path d="M10 16h4"/></svg>
-    <span>Canlı Takvim</span>
+  <!-- Material 3 Extended FAB -->
+  <button id="btnOpenCalSync" class="m3-fab" type="button">
+    Takvime Bağla
   </button>
 
   <!-- 1. Canlı Takvim Abonelik & İndirme Modalı -->
@@ -122,12 +105,12 @@
       <p class="modal-desc">GİB süre uzatımları otomatik olarak telefon takviminize de yansısın.</p>
 
       <div id="nativeNotifBanner" class="sync-option-card success-card hidden">
-        <div class="sync-option-title">✅ Android Yerel Bildirimler Aktif</div>
+        <div class="sync-option-title">Android Yerel Bildirimler Aktif</div>
         <p class="sync-option-desc">Ay başında, son günden 3 gün önce ve son gün sabah 09:00'da doğrudan Mali Takvim uygulamasından bildirim alırsınız.</p>
       </div>
 
       <div class="sync-option-card primary-card">
-        <div class="sync-option-title">🔄 Canlı Takvime Abone Ol (Önerilen)</div>
+        <div class="sync-option-title">Canlı Takvime Abone Ol (Önerilen)</div>
         <p class="sync-option-desc">Google Takvim'e bir kez eklersiniz. Her 4 saatte bir GİB kontrolü yapılır, tarih değişirse telefonunuz otomatik güncellenir.</p>
         <div class="sync-option-actions">
           <a id="linkGoogleCalSubscribe" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
@@ -138,7 +121,7 @@
       </div>
 
       <div class="sync-option-card">
-        <div class="sync-option-title">📥 Tek Seferlik Dosya İndir (.ics)</div>
+        <div class="sync-option-title">Tek Seferlik Dosya İndir (.ics)</div>
         <p class="sync-option-desc">Seçili yılın tüm resmi tarihleri ve kendi eklediğiniz özel notları tek dosya olarak indirir.</p>
         <div class="sync-option-actions">
           <button id="btnExportIcs" class="btn btn-tonal" type="button">.ics İndir</button>
@@ -156,7 +139,7 @@
     <div class="modal-backdrop"></div>
     <div class="modal-content m3-sheet">
       <div class="sheet-handle"></div>
-      <h3 id="gibNoticesTitle">📢 GİB Uzatma & Duyurular</h3>
+      <h3 id="gibNoticesTitle">GİB Uzatma ve Duyurular</h3>
       <p id="gibNoticesMeta" class="modal-desc">Otomatik kontrol bilgisi yükleniyor...</p>
       <div id="gibNoticesBody" class="notices-body"></div>
       <div class="modal-buttons" style="margin-top: 14px;">
@@ -194,7 +177,7 @@
     <div class="modal-backdrop"></div>
     <div class="modal-content m3-sheet">
       <div class="sheet-handle"></div>
-      <h3 id="whatsappModalTitle">💬 Mükellefe Hatırlat</h3>
+      <h3 id="whatsappModalTitle">Mükellefe Hatırlat</h3>
       <p id="whatsappEventMeta" class="modal-desc"></p>
 
       <label class="checkbox-field">
@@ -321,11 +304,11 @@
       </div>
 
       <div id="nativeNotifSection" class="settings-section hidden">
-        <div class="settings-section-title">🔔 Android Yerel Bildirimler</div>
+        <div class="settings-section-title">Android Yerel Bildirimler</div>
         <p id="nativeNotifStatus" class="hint" style="margin-bottom: 8px;">Bildirim durumu kontrol ediliyor...</p>
         <div class="backup-row">
           <button id="btnResyncNotif" class="btn btn-tonal" type="button">Bildirimleri Yenile</button>
-          <button id="btnTestNotif" class="btn btn-primary" type="button">🔔 Test Bildirimi (5 sn)</button>
+          <button id="btnTestNotif" class="btn btn-primary" type="button">Test Bildirimi (5 sn)</button>
         </div>
       </div>
 
@@ -333,8 +316,8 @@
         <div class="settings-section-title">Veri Yedekleme</div>
         <p class="hint" style="margin-bottom: 8px;">Notlarınızı, ayarlarınızı ve işaretlerinizi telefon değiştirirken kaybetmemek için yedekleyin.</p>
         <div class="backup-row">
-          <button id="btnExportBackup" class="btn btn-tonal" type="button">💾 Yedek Al</button>
-          <button id="btnImportBackup" class="btn btn-tonal" type="button">📂 Yedek Yükle</button>
+          <button id="btnExportBackup" class="btn btn-tonal" type="button">Yedek Al</button>
+          <button id="btnImportBackup" class="btn btn-tonal" type="button">Yedek Yükle</button>
           <input type="file" id="inputImportBackup" accept="application/json" class="hidden" />
         </div>
       </div>
@@ -346,10 +329,10 @@
       </label>
 
       <div class="install-box">
-        <strong>📱 Android Telefona Yükleme</strong>
+        <strong>Android Kurulum Bilgisi</strong>
         <ul>
-          <li>Sağ üst menü (⋮) → <b>"Uygulamayı yükle"</b> veya <b>"Ana ekrana ekle"</b>.</li>
-          <li><b>Otomatik Güncel Takvim:</b> Sağ alttaki <b>"Canlı Takvim"</b> butonundan Google Takvim'e bir kez abone olun.</li>
+          <li>Canlı güncellemeler otomatik yüklenir; tekrar APK kurmanız gerekmez.</li>
+          <li><b>Takvim Aboneliği:</b> Sağ alttaki <b>"Takvime Bağla"</b> butonundan Google Takvim'e bir kez abone olabilirsiniz.</li>
         </ul>
       </div>
 
