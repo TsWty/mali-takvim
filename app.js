@@ -1,17 +1,17 @@
 (() => {
+  const LIVE_GIB_URL = 'https://raw.githubusercontent.com/TsWty/mali-takvim/main/gib-uzatmalar.json';
+  const LIVE_ICS_URL = 'https://raw.githubusercontent.com/TsWty/mali-takvim/main/mali-takvim.ics';
+  const AUTO_SYNC_THROTTLE_MS = 10 * 60 * 1000; // 10 dakika
+  const AUTO_SYNC_INTERVAL_MS = 30 * 60 * 1000; // 30 dakika
+
   const STORAGE_KEYS = {
     COMPLETED: 'mali_takvim_completed_v1',
     LOCAL_OVERRIDES: 'mali_takvim_overrides_v1',
     REMOTE_OVERRIDES: 'mali_takvim_remote_overrides_v1',
+    REMOTE_NOTICES: 'mali_takvim_remote_notices_v1',
     CUSTOM_NOTES: 'mali_takvim_notes_v1',
-    SETTINGS: 'mali_takvim_settings_v1'
-  };
-
-  const DEFAULT_SETTINGS = {
-    hiddenCategories: {},
-    officeName: '',
-    officeIban: '',
-    gibUrl: './gib-uzatmalar.json'
+    SETTINGS: 'mali_takvim_settings_v1',
+    LAST_SYNC_META: 'mali_takvim_sync_meta_v1'
   };
 
   const SHORT_DAYS_TR = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
@@ -20,14 +20,22 @@
   const todayISO = toISODate(today);
 
   const savedSettings = loadJSON(STORAGE_KEYS.SETTINGS, {});
+  // Eski varsayılan './gib-uzatmalar.json' ayarını otomatik canlı GitHub akışına yükselt
+  const resolvedGibUrl =
+    !savedSettings.gibUrl || savedSettings.gibUrl === './gib-uzatmalar.json'
+      ? LIVE_GIB_URL
+      : savedSettings.gibUrl;
+
   const state = {
     viewYear: today.getFullYear(),
-    viewMonth: today.getMonth() + 1, // 1..12
+    viewMonth: today.getMonth() + 1,
     selectedISO: todayISO,
-    viewMode: 'month', // 'month' | 'agenda'
+    viewMode: 'month',
     completed: loadJSON(STORAGE_KEYS.COMPLETED, {}),
     localOverrides: loadJSON(STORAGE_KEYS.LOCAL_OVERRIDES, {}),
     remoteOverrides: loadJSON(STORAGE_KEYS.REMOTE_OVERRIDES, {}),
+    remoteNotices: loadJSON(STORAGE_KEYS.REMOTE_NOTICES, []),
+    syncMeta: loadJSON(STORAGE_KEYS.LAST_SYNC_META, { updatedAt: '', checkedAt: 0 }),
     customNotes: loadJSON(STORAGE_KEYS.CUSTOM_NOTES, []),
     settings: {
       hiddenCategories: savedSettings.hiddenCategories && typeof savedSettings.hiddenCategories === 'object'
@@ -35,11 +43,12 @@
         : {},
       officeName: savedSettings.officeName || '',
       officeIban: savedSettings.officeIban || '',
-      gibUrl: savedSettings.gibUrl || './gib-uzatmalar.json'
+      gibUrl: resolvedGibUrl
     },
     editingEventId: null,
     editingNoteId: null,
-    waEvent: null
+    waEvent: null,
+    isSyncing: false
   };
 
   // DOM Elements
@@ -47,6 +56,8 @@
   const elTodayIconNum = document.getElementById('todayIconNum');
   const elBtnViewToggle = document.getElementById('btnViewToggle');
   const elGreetingText = document.getElementById('greetingText');
+  const elGibAlertBanner = document.getElementById('gibAlertBanner');
+  const elGibAlertText = document.getElementById('gibAlertText');
   const elMonthViewSection = document.getElementById('monthViewSection');
   const elAgendaViewSection = document.getElementById('agendaViewSection');
   const elCalendarGrid = document.getElementById('calendarGrid');
@@ -57,38 +68,36 @@
   const elGibSyncStatus = document.getElementById('gibSyncStatus');
   const elToast = document.getElementById('toast');
 
-  // Extend Modal
+  // Modals
+  const elCalendarSyncModal = document.getElementById('calendarSyncModal');
+  const elLinkGoogleCalSubscribe = document.getElementById('linkGoogleCalSubscribe');
+  const elGibNoticesModal = document.getElementById('gibNoticesModal');
+  const elGibNoticesMeta = document.getElementById('gibNoticesMeta');
+  const elGibNoticesBody = document.getElementById('gibNoticesBody');
   const elExtendModal = document.getElementById('extendModal');
   const elExtendEventName = document.getElementById('extendEventName');
   const elExtendDateInput = document.getElementById('extendDateInput');
   const elExtendNoteInput = document.getElementById('extendNoteInput');
   const elBtnResetExtend = document.getElementById('btnResetExtend');
-
-  // WhatsApp Modal
   const elWhatsappModal = document.getElementById('whatsappModal');
   const elWhatsappEventMeta = document.getElementById('whatsappEventMeta');
   const elWaIncludeFee = document.getElementById('waIncludeFee');
   const elWaMessageInput = document.getElementById('waMessageInput');
-
-  // Note Modal
   const elNoteModal = document.getElementById('noteModal');
   const elNoteModalTitle = document.getElementById('noteModalTitle');
   const elNoteDateInput = document.getElementById('noteDateInput');
   const elNoteTitleInput = document.getElementById('noteTitleInput');
   const elNoteDescInput = document.getElementById('noteDescInput');
   const elBtnDeleteNote = document.getElementById('btnDeleteNote');
-
-  // Month Summary Modal
   const elMonthSummaryModal = document.getElementById('monthSummaryModal');
   const elMonthSummaryTitle = document.getElementById('monthSummaryTitle');
   const elMonthSummaryIntro = document.getElementById('monthSummaryIntro');
   const elMonthSummaryList = document.getElementById('monthSummaryList');
-
-  // Settings Modal
   const elSettingsModal = document.getElementById('settingsModal');
   const elSettingOfficeName = document.getElementById('settingOfficeName');
   const elSettingOfficeIban = document.getElementById('settingOfficeIban');
   const elSettingGibUrl = document.getElementById('settingGibUrl');
+  const elInputImportBackup = document.getElementById('inputImportBackup');
 
   function loadJSON(key, fallback) {
     try {
@@ -103,7 +112,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(val));
     } catch {
-      // ignore storage quota errors
+      // ignore quota errors
     }
   }
 
@@ -168,11 +177,9 @@
     };
 
     getOfficialYearEvents(year).forEach(addIfMatch);
-    // Tatil/hafta sonu kaymasıyla önceki yıldan Ocak ayına sarkan işlemler
     if (month1To12 === 1) {
       getOfficialYearEvents(year - 1).forEach(addIfMatch);
     }
-    // Uzatmayla sonraki yıldan Aralık ayına çekilen işlemler
     if (month1To12 === 12) {
       getOfficialYearEvents(year + 1).forEach(addIfMatch);
     }
@@ -190,15 +197,14 @@
     if (id.startsWith('note-')) {
       return getCustomNotesAsEvents().find((n) => n.id === id) || null;
     }
-    const years = [state.viewYear, state.viewYear - 1, state.viewYear + 1];
-    for (const y of years) {
+    for (const y of [state.viewYear, state.viewYear - 1, state.viewYear + 1]) {
       const found = getOfficialYearEvents(y).find((x) => x.id === id);
       if (found) return found;
     }
     return null;
   }
 
-  function renderSummaryStrip() {
+  function renderSummaryAndAlert() {
     const curYear = today.getFullYear();
     const curMonth = today.getMonth() + 1;
     const monthEvents = getMonthEvents(curYear, curMonth).filter((ev) => !ev.isCustomNote);
@@ -215,6 +221,21 @@
     } else {
       elGreetingText.innerHTML = `✅ ${MONTH_NAMES_TR[curMonth - 1]} ayındaki tüm işlemler tamamlandı.`;
     }
+
+    const extCount = Object.keys(state.remoteOverrides).length;
+    const noticeCount = Array.isArray(state.remoteNotices) ? state.remoteNotices.length : 0;
+
+    if (extCount > 0) {
+      elGibAlertBanner.classList.remove('hidden');
+      elGibAlertBanner.classList.add('has-extension');
+      elGibAlertText.textContent = `🚨 GİB tarafından ${extCount} tarih uzatıldı (takvime otomatik işlendi)`;
+    } else if (noticeCount > 0) {
+      elGibAlertBanner.classList.remove('hidden');
+      elGibAlertBanner.classList.remove('has-extension');
+      elGibAlertText.textContent = `📢 GİB kaynaklarında ${noticeCount} yeni uzatma/süre duyurusu var`;
+    } else {
+      elGibAlertBanner.classList.add('hidden');
+    }
   }
 
   function renderEventCard(ev) {
@@ -222,7 +243,7 @@
 
     if (ev.isCustomNote) {
       return `
-        <article class="gcal-event-card ${isDone ? 'completed' : ''}" data-id="${ev.id}">
+        <article class="gcal-event-card cat-border-custom ${isDone ? 'completed' : ''}" data-id="${ev.id}">
           <div class="gcal-event-top">
             <span class="cat-dot cat-custom"></span>
             <div class="gcal-event-title">${escapeHtml(ev.title)}</div>
@@ -249,7 +270,7 @@
       : '';
 
     return `
-      <article class="gcal-event-card ${isDone ? 'completed' : ''}" data-id="${ev.id}">
+      <article class="gcal-event-card cat-border-${ev.category} ${isDone ? 'completed' : ''}" data-id="${ev.id}">
         <div class="gcal-event-top">
           <span class="cat-dot cat-${ev.category}"></span>
           <div class="gcal-event-title">${escapeHtml(ev.title)}</div>
@@ -400,7 +421,7 @@
     elMonthViewSection.classList.toggle('hidden', state.viewMode !== 'month');
     elAgendaViewSection.classList.toggle('hidden', state.viewMode !== 'agenda');
 
-    renderSummaryStrip();
+    renderSummaryAndAlert();
     if (state.viewMode === 'month') {
       renderMonthGrid();
     } else {
@@ -410,10 +431,10 @@
 
   function buildWhatsAppMessage(ev, includeFee) {
     const lines = [
-      `Merhaba,`,
-      ``,
+      'Merhaba,',
+      '',
       `${ev.periodLabel} dönemine ait *${ev.title}* için son gün *${formatDateTR(ev.dueDate)}* tarihidir.`,
-      `Ödeme / beyan sürecinin aksamaması için bilgilerinize sunarız.`
+      'Ödeme / beyan sürecinin aksamaması için bilgilerinize sunarız.'
     ];
 
     if (includeFee) {
@@ -427,6 +448,56 @@
     lines.push('');
     lines.push(state.settings.officeName ? `İyi çalışmalar dileriz.\n${state.settings.officeName}` : 'İyi çalışmalar dileriz.');
     return lines.join('\n');
+  }
+
+  function openGibNoticesModal() {
+    const metaParts = [];
+    if (state.syncMeta.updatedAt) {
+      const dt = new Date(state.syncMeta.updatedAt);
+      if (!Number.isNaN(dt.getTime())) {
+        metaParts.push(`Son GİB kontrolü: ${dt.toLocaleString('tr-TR')}`);
+      }
+    }
+    metaParts.push('Her 4 saatte bir ve uygulamaya döndüğünüzde otomatik kontrol edilir.');
+    elGibNoticesMeta.textContent = metaParts.join(' · ');
+
+    const blocks = [];
+    const extKeys = Object.keys(state.remoteOverrides);
+    extKeys.forEach((id) => {
+      const ov = state.remoteOverrides[id];
+      blocks.push(`
+        <div class="notice-item ext-item">
+          <div class="notice-source">🚨 Aktif Uzatma (${escapeHtml(id)})</div>
+          <div class="notice-title">Yeni Son Gün: <b>${escapeHtml(formatDateTR(ov.newDate))}</b> — ${escapeHtml(ov.note || '')}</div>
+        </div>
+      `);
+    });
+
+    const notices = Array.isArray(state.remoteNotices) ? state.remoteNotices : [];
+    notices.forEach((n) => {
+      const safeTitle = typeof n === 'string' ? n : (n.title || '');
+      const safeSource = typeof n === 'string' ? 'GİB Duyuru' : (n.source || 'GİB Duyuru');
+      const safeUrl = typeof n === 'object' && n.url ? n.url : 'https://www.gib.gov.tr/vergi-takvimi';
+      blocks.push(`
+        <div class="notice-item">
+          <div class="notice-source">${escapeHtml(safeSource)}</div>
+          <div class="notice-title">${escapeHtml(safeTitle)}</div>
+          <a class="notice-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Kaynağa Git ↗</a>
+        </div>
+      `);
+    });
+
+    if (blocks.length === 0) {
+      blocks.push('<div class="empty-day">Şu an aktif bir GİB süre uzatması veya yeni duyuru bulunmuyor. Takvim güncel.</div>');
+    }
+
+    elGibNoticesBody.innerHTML = blocks.join('');
+    elGibNoticesModal.classList.remove('hidden');
+  }
+
+  function openCalendarSyncModal() {
+    elLinkGoogleCalSubscribe.href = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(LIVE_ICS_URL)}`;
+    elCalendarSyncModal.classList.remove('hidden');
   }
 
   function openWhatsAppModal(ev) {
@@ -463,23 +534,16 @@
     const pendingCount = events.filter((e) => !state.completed[e.id]).length;
 
     elMonthSummaryTitle.textContent = `${monthName} ${state.viewYear} Özeti`;
-    elMonthSummaryIntro.textContent = `Bu ay ${officialCount} resmi vergi/SGK/e-Defter tarihi var (${pendingCount} bekleyen). Tarihe dokunarak takvimde o güne gidebilirsiniz.`;
+    elMonthSummaryIntro.textContent = `Bu ay ${officialCount} resmi tarih var (${pendingCount} bekleyen). Tarihe dokunarak o güne gidebilirsiniz.`;
 
     if (events.length === 0) {
-      elMonthSummaryList.innerHTML = `<div class="empty-day">Bu ay için kayıtlı tarih yok.</div>`;
+      elMonthSummaryList.innerHTML = '<div class="empty-day">Bu ay için kayıtlı tarih yok.</div>';
     } else {
       elMonthSummaryList.innerHTML = events
         .map((ev) => {
           const isDone = Boolean(state.completed[ev.id]);
           const diff = daysBetween(todayISO, ev.dueDate);
-          const leftText = isDone
-            ? '✓ Bitti'
-            : diff === 0
-              ? 'Bugün!'
-              : diff > 0
-                ? `${diff} gün`
-                : 'Geçti';
-
+          const leftText = isDone ? '✓ Bitti' : diff === 0 ? 'Bugün!' : diff > 0 ? `${diff} gün` : 'Geçti';
           return `
             <div class="summary-row ${isDone ? 'done' : ''}" data-jump-date="${ev.dueDate}">
               <span class="cat-dot cat-${ev.category}"></span>
@@ -491,7 +555,6 @@
         })
         .join('');
     }
-
     elMonthSummaryModal.classList.remove('hidden');
   }
 
@@ -515,7 +578,6 @@
     renderAll();
   }
 
-  // ICS (Telefon Takvimi) Dışa Aktarım (Resmi + Kişisel Notlar)
   function exportYearToICS() {
     const year = state.viewYear;
     const events = getYearEvents(year);
@@ -537,7 +599,7 @@
       const nextYmd = toISODate(nextDay).replace(/-/g, '');
 
       lines.push('BEGIN:VEVENT');
-      lines.push(`UID:${ev.id}@malitakvim.local`);
+      lines.push(`UID:${ev.id}@malitakvim.vercel.app`);
       lines.push(`DTSTAMP:${nowStamp}`);
       lines.push(`DTSTART;VALUE=DATE:${ymd}`);
       lines.push(`DTEND;VALUE=DATE:${nextYmd}`);
@@ -568,44 +630,133 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
+    elCalendarSyncModal.classList.add('hidden');
     showToast(`${year} Mali Takvimi (.ics) indirildi!`);
   }
 
-  // GİB Uzatmalarını Uzak JSON'dan Çekme
-  async function syncGibExtensions(silent = false) {
-    const url = state.settings.gibUrl || './gib-uzatmalar.json';
+  function exportBackupJSON() {
+    const backup = {
+      app: 'Mali Takvim',
+      exportedAt: new Date().toISOString(),
+      completed: state.completed,
+      localOverrides: state.localOverrides,
+      customNotes: state.customNotes,
+      settings: state.settings
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mali-takvim-yedek-${todayISO}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Yedek dosyası indirildi.');
+  }
+
+  function importBackupJSON(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (data.completed && typeof data.completed === 'object') {
+          state.completed = data.completed;
+          saveJSON(STORAGE_KEYS.COMPLETED, state.completed);
+        }
+        if (data.localOverrides && typeof data.localOverrides === 'object') {
+          state.localOverrides = data.localOverrides;
+          saveJSON(STORAGE_KEYS.LOCAL_OVERRIDES, state.localOverrides);
+        }
+        if (Array.isArray(data.customNotes)) {
+          state.customNotes = data.customNotes;
+          saveJSON(STORAGE_KEYS.CUSTOM_NOTES, state.customNotes);
+        }
+        if (data.settings && typeof data.settings === 'object') {
+          state.settings = { ...state.settings, ...data.settings };
+          saveJSON(STORAGE_KEYS.SETTINGS, state.settings);
+        }
+        elSettingsModal.classList.add('hidden');
+        renderAll();
+        showToast('Yedek başarıyla geri yüklendi!');
+      } catch {
+        showToast('Geçersiz yedek dosyası.');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  async function fetchGibJson(url) {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  async function syncGibExtensions(silent = false, force = false) {
+    if (state.isSyncing) return;
+    if (!force && Date.now() - (state.syncMeta.checkedAt || 0) < AUTO_SYNC_THROTTLE_MS) {
+      return;
+    }
+
+    state.isSyncing = true;
+    const primaryUrl = state.settings.gibUrl || LIVE_GIB_URL;
+    let data = null;
+
     try {
-      const res = await fetch(url, { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-
-      const map = {};
-      if (Array.isArray(data.extensions)) {
-        data.extensions.forEach((item) => {
-          if (item && item.id && item.newDate) {
-            map[item.id] = {
-              newDate: item.newDate,
-              note: item.note || 'GİB Resmi Uzatma',
-              source: data.source || 'GİB Beslemesi'
-            };
-          }
-        });
-      }
-
-      state.remoteOverrides = map;
-      saveJSON(STORAGE_KEYS.REMOTE_OVERRIDES, map);
-
-      const count = Object.keys(map).length;
-      const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-      elGibSyncStatus.textContent = `Son kontrol: ${timeStr} (${count} GİB uzatması)`;
-      renderAll();
-
-      if (!silent) {
-        showToast(count > 0 ? `${count} GİB süre uzatımı güncellendi.` : 'Yeni uzatma yok, takvim güncel.');
-      }
+      data = await fetchGibJson(primaryUrl);
     } catch {
+      if (primaryUrl !== './gib-uzatmalar.json') {
+        try {
+          data = await fetchGibJson('./gib-uzatmalar.json');
+        } catch {
+          data = null;
+        }
+      }
+    } finally {
+      state.isSyncing = false;
+    }
+
+    if (!data) {
       elGibSyncStatus.textContent = 'Çevrimdışı mod (Yerel takvim)';
-      if (!silent) showToast('GİB beslemesine ulaşılamadı.');
+      if (!silent) showToast('GİB akışına şu an ulaşılamadı.');
+      return;
+    }
+
+    const map = {};
+    if (Array.isArray(data.extensions)) {
+      data.extensions.forEach((item) => {
+        if (item && item.id && item.newDate) {
+          map[item.id] = {
+            newDate: item.newDate,
+            note: item.note || 'GİB Resmi Uzatma',
+            source: data.source || 'GİB Beslemesi'
+          };
+        }
+      });
+    }
+
+    const notices = Array.isArray(data.recentNotices) ? data.recentNotices : [];
+    state.remoteOverrides = map;
+    state.remoteNotices = notices;
+    state.syncMeta = { updatedAt: data.updatedAt || '', checkedAt: Date.now() };
+    saveJSON(STORAGE_KEYS.REMOTE_OVERRIDES, map);
+    saveJSON(STORAGE_KEYS.REMOTE_NOTICES, notices);
+    saveJSON(STORAGE_KEYS.LAST_SYNC_META, state.syncMeta);
+
+    const extCount = Object.keys(map).length;
+    const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    elGibSyncStatus.textContent = `Otomatik kontrol: ${timeStr} (${extCount} uzatma · ${notices.length} duyuru)`;
+    renderAll();
+
+    if (!silent) {
+      showToast(
+        extCount > 0
+          ? `${extCount} GİB süre uzatımı takvime işlendi!`
+          : notices.length > 0
+            ? `${notices.length} güncel GİB duyurusu bulundu.`
+            : 'Yeni uzatma yok, takvim güncel.'
+      );
     }
   }
 
@@ -645,8 +796,26 @@
   });
 
   document.getElementById('summaryStrip').addEventListener('click', openMonthSummaryModal);
-  document.getElementById('btnCloseSummary').addEventListener('click', () => {
-    elMonthSummaryModal.classList.add('hidden');
+  document.getElementById('btnCloseSummary').addEventListener('click', () => elMonthSummaryModal.classList.add('hidden'));
+
+  elGibAlertBanner.addEventListener('click', openGibNoticesModal);
+  document.getElementById('btnOpenNoticesFooter').addEventListener('click', openGibNoticesModal);
+  document.getElementById('btnCloseGibNotices').addEventListener('click', () => elGibNoticesModal.classList.add('hidden'));
+  document.getElementById('btnManualRecheckGib').addEventListener('click', async () => {
+    await syncGibExtensions(false, true);
+    openGibNoticesModal();
+  });
+
+  document.getElementById('btnOpenCalSync').addEventListener('click', openCalendarSyncModal);
+  document.getElementById('btnCloseCalSync').addEventListener('click', () => elCalendarSyncModal.classList.add('hidden'));
+  document.getElementById('btnExportIcs').addEventListener('click', exportYearToICS);
+  document.getElementById('btnCopyLiveIcs').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(LIVE_ICS_URL);
+      showToast('Canlı takvim linki kopyalandı!');
+    } catch {
+      showToast(LIVE_ICS_URL);
+    }
   });
 
   elMonthSummaryList.addEventListener('click', (e) => {
@@ -677,8 +846,7 @@
     renderAll();
   });
 
-  // Card action delegation
-  document.querySelector('.gcal-main').addEventListener('click', (e) => {
+  document.querySelector('.m3-main').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-action]');
     if (!btn) return;
     const action = btn.dataset.action;
@@ -707,7 +875,7 @@
     }
   });
 
-  // Extend Modal buttons
+  // Extend Modal
   document.getElementById('btnSaveExtend').addEventListener('click', () => {
     if (!state.editingEventId || !elExtendDateInput.value) return;
     const newDate = elExtendDateInput.value;
@@ -735,21 +903,13 @@
     showToast('Varsayılan tarihe dönüldü.');
   });
 
-  document.getElementById('btnCancelExtend').addEventListener('click', () => {
-    elExtendModal.classList.add('hidden');
-  });
+  document.getElementById('btnCancelExtend').addEventListener('click', () => elExtendModal.classList.add('hidden'));
 
-  // WhatsApp Modal buttons
+  // WhatsApp Modal
   elWaIncludeFee.addEventListener('change', () => {
-    if (state.waEvent) {
-      elWaMessageInput.value = buildWhatsAppMessage(state.waEvent, elWaIncludeFee.checked);
-    }
+    if (state.waEvent) elWaMessageInput.value = buildWhatsAppMessage(state.waEvent, elWaIncludeFee.checked);
   });
-
-  document.getElementById('btnWaClose').addEventListener('click', () => {
-    elWhatsappModal.classList.add('hidden');
-  });
-
+  document.getElementById('btnWaClose').addEventListener('click', () => elWhatsappModal.classList.add('hidden'));
   document.getElementById('btnWaCopy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(elWaMessageInput.value);
@@ -760,17 +920,12 @@
       showToast('Mesaj kopyalandı!');
     }
   });
-
   document.getElementById('btnWaSend').addEventListener('click', () => {
-    const text = encodeURIComponent(elWaMessageInput.value);
-    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/?text=${encodeURIComponent(elWaMessageInput.value)}`, '_blank', 'noopener,noreferrer');
   });
 
-  // Note Modal buttons
-  document.getElementById('btnCancelNote').addEventListener('click', () => {
-    elNoteModal.classList.add('hidden');
-  });
-
+  // Note Modal
+  document.getElementById('btnCancelNote').addEventListener('click', () => elNoteModal.classList.add('hidden'));
   document.getElementById('btnSaveNote').addEventListener('click', () => {
     const date = elNoteDateInput.value;
     const title = elNoteTitleInput.value.trim();
@@ -779,16 +934,12 @@
       showToast('Lütfen tarih ve başlık girin.');
       return;
     }
-
     if (state.editingNoteId) {
       const idx = state.customNotes.findIndex((n) => n.id === state.editingNoteId);
-      if (idx >= 0) {
-        state.customNotes[idx] = { id: state.editingNoteId, date, title, desc };
-      }
+      if (idx >= 0) state.customNotes[idx] = { id: state.editingNoteId, date, title, desc };
     } else {
       state.customNotes.push({ id: `note-${Date.now()}`, date, title, desc });
     }
-
     saveJSON(STORAGE_KEYS.CUSTOM_NOTES, state.customNotes);
     state.selectedISO = date;
     const [y, m] = date.split('-').map(Number);
@@ -813,40 +964,47 @@
   // Settings Modal
   document.getElementById('btnSettings').addEventListener('click', () => {
     document.querySelectorAll('[data-cat-toggle]').forEach((cb) => {
-      const cat = cb.dataset.catToggle;
-      cb.checked = !state.settings.hiddenCategories[cat];
+      cb.checked = !state.settings.hiddenCategories[cb.dataset.catToggle];
     });
     elSettingOfficeName.value = state.settings.officeName || '';
     elSettingOfficeIban.value = state.settings.officeIban || '';
-    elSettingGibUrl.value = state.settings.gibUrl || './gib-uzatmalar.json';
+    elSettingGibUrl.value = state.settings.gibUrl || LIVE_GIB_URL;
     elSettingsModal.classList.remove('hidden');
   });
 
-  document.getElementById('btnCloseSettings').addEventListener('click', () => {
-    elSettingsModal.classList.add('hidden');
-  });
-
+  document.getElementById('btnCloseSettings').addEventListener('click', () => elSettingsModal.classList.add('hidden'));
   document.getElementById('btnSaveSettings').addEventListener('click', () => {
     const hiddenCategories = {};
     document.querySelectorAll('[data-cat-toggle]').forEach((cb) => {
       if (!cb.checked) hiddenCategories[cb.dataset.catToggle] = true;
     });
-
     state.settings = {
       hiddenCategories,
       officeName: elSettingOfficeName.value.trim(),
       officeIban: elSettingOfficeIban.value.trim(),
-      gibUrl: elSettingGibUrl.value.trim() || './gib-uzatmalar.json'
+      gibUrl: elSettingGibUrl.value.trim() || LIVE_GIB_URL
     };
     saveJSON(STORAGE_KEYS.SETTINGS, state.settings);
     elSettingsModal.classList.add('hidden');
     renderAll();
     showToast('Ayarlar kaydedildi.');
+    syncGibExtensions(true, true);
   });
 
-  // Close any modal on backdrop tap
+  // Backup buttons
+  document.getElementById('btnExportBackup').addEventListener('click', exportBackupJSON);
+  document.getElementById('btnImportBackup').addEventListener('click', () => elInputImportBackup.click());
+  elInputImportBackup.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) importBackupJSON(file);
+    e.target.value = '';
+  });
+
+  // Close all modals on backdrop tap
   document.querySelectorAll('.modal-backdrop').forEach((bd) => {
     bd.addEventListener('click', () => {
+      elCalendarSyncModal.classList.add('hidden');
+      elGibNoticesModal.classList.add('hidden');
       elExtendModal.classList.add('hidden');
       elWhatsappModal.classList.add('hidden');
       elNoteModal.classList.add('hidden');
@@ -855,9 +1013,17 @@
     });
   });
 
-  document.getElementById('btnExportIcs').addEventListener('click', exportYearToICS);
-  document.getElementById('btnSyncGib').addEventListener('click', () => syncGibExtensions(false));
+  document.getElementById('btnSyncGib').addEventListener('click', () => syncGibExtensions(false, true));
 
+  // Otomatik arka plan GİB kontrolleri (yenilemeye gerek kalmadan)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncGibExtensions(true, false);
+  });
+  window.addEventListener('focus', () => syncGibExtensions(true, false));
+  window.addEventListener('online', () => syncGibExtensions(true, true));
+  setInterval(() => syncGibExtensions(true, false), AUTO_SYNC_INTERVAL_MS);
+
+  // Service Worker
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -865,5 +1031,5 @@
   }
 
   renderAll();
-  syncGibExtensions(true);
+  syncGibExtensions(true, true);
 })();

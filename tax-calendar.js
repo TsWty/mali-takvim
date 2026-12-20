@@ -416,6 +416,77 @@ function generateTaxCalendarForYear(year, options = {}, overrides = {}) {
     `${year} yılı 3. dönem Geri Kazanım Katılım Payı beyanı ve ödemesi.`
   );
 
+  // 11. Diğer Önemli Mali Tarihler (MTV, Emlak, Tasdik, e-Dönüşüm)
+  addEvent(
+    `${year}-01-mtv1`,
+    'MTV 1. Taksit Ödemesi',
+    'MTV 1',
+    'diger',
+    year, 1, 31,
+    `${year} Yılı`,
+    `${year} yılı Motorlu Taşıtlar Vergisi (MTV) 1. taksit son ödeme günü.`
+  );
+
+  addEvent(
+    `${year}-05-emlak1`,
+    'Emlak Vergisi 1. Taksit',
+    'Emlak 1',
+    'diger',
+    year, 5, 31,
+    `${year} Yılı`,
+    `${year} yılı Emlak Vergisi ve Çevre Temizlik Vergisi 1. taksit son ödeme günü.`
+  );
+
+  addEvent(
+    `${year}-06-edonusum1`,
+    'e-Fatura / e-Defter Geçiş Başvuru',
+    'e-Dönüşüm',
+    'diger',
+    year, 6, 30,
+    `${year} Ara Dönem`,
+    `Ciro haddini aşan mükellefler için e-Fatura / e-Arşiv / e-Defter zorunlu geçiş son başvuru günü.`
+  );
+
+  addEvent(
+    `${year}-07-mtv2`,
+    'MTV 2. Taksit Ödemesi',
+    'MTV 2',
+    'diger',
+    year, 7, 31,
+    `${year} Yılı`,
+    `${year} yılı Motorlu Taşıtlar Vergisi (MTV) 2. taksit son ödeme günü.`
+  );
+
+  addEvent(
+    `${year}-11-emlak2`,
+    'Emlak Vergisi 2. Taksit',
+    'Emlak 2',
+    'diger',
+    year, 11, 30,
+    `${year} Yılı`,
+    `${year} yılı Emlak Vergisi ve Çevre Temizlik Vergisi 2. taksit son ödeme günü.`
+  );
+
+  addEvent(
+    `${year}-12-tasdik`,
+    'Yıllık Defter Tasdik Hatırlatma',
+    'Defter Tasdik',
+    'diger',
+    year, 12, 15,
+    `${year + 1} Yılı`,
+    `${year + 1} yılı için fiziki defter açılış tasdikleri ve e-Defter geçiş hazırlık kontrolü (son gün 31 Aralık).`
+  );
+
+  addEvent(
+    `${year}-12-edonusum2`,
+    'e-Defter / e-Fatura Geçiş & Tasdik Son',
+    'Tasdik/e-Def',
+    'diger',
+    year, 12, 31,
+    `${year + 1} Yılı`,
+    `${year + 1} yılı defter açılış tasdikleri ve e-Defter / e-Fatura geçiş başvurularının son günü.`
+  );
+
   events.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   return events;
 }

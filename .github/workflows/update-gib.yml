@@ -1,9 +1,9 @@
-name: GİB Süre Uzatımı Kontrolü
+name: GİB Uzatma Kontrolü ve Canlı Takvim
 
 on:
   schedule:
-    # Her gün Türkiye saatiyle 10:00 ve 18:00'de çalışır (UTC 07:00 ve 15:00)
-    - cron: '0 7,15 * * *'
+    # Her 4 saatte bir çalışır
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,16 +21,24 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: GİB duyurularını kontrol et
         run: python scripts/check_gib.py
+
+      - name: Canlı ICS takvimini güncelle
+        run: node scripts/generate_ics.mjs
 
       - name: Değişiklik varsa kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain gib-uzatmalar.json)" ]; then
-            git add gib-uzatmalar.json
-            git commit -m "chore: GİB uzatma kontrolü güncellendi"
+          if [ -n "$(git status --porcelain gib-uzatmalar.json mali-takvim.ics)" ]; then
+            git add gib-uzatmalar.json mali-takvim.ics
+            git commit -m "chore: GİB kontrolü ve canlı mali-takvim.ics güncellendi"
             git push
           else
             echo "Değişiklik yok."
