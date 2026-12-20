@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mali-takvim-v1';
+const CACHE_NAME = 'mali-takvim-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -28,23 +28,19 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-First: İnternet varken her zaman en güncel dosyayı alır, çevrimdışıysa önbellekten açar.
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  // Always try network first for gib-uzatmalar.json so GİB extensions stay fresh
-  if (url.pathname.endsWith('gib-uzatmalar.json')) {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
+  if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
