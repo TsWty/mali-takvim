@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mali Takvim — SMMM Asistanı</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon">₺</span>
+        <div>
+          <h1>Mali Takvim</h1>
+          <p id="todayLabel" class="subtitle">Yükleniyor...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnSyncGib" class="icon-btn" title="GİB Uzatmalarını Kontrol Et" aria-label="GİB Güncelle">
+          🔄
+        </button>
+        <button id="btnSettings" class="icon-btn" title="Ayarlar" aria-label="Ayarlar">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Aylık Karşılama & Özet Kartı -->
+    <section id="greetingCard" class="greeting-card">
+      <div class="greeting-title" id="greetingTitle">Selam!</div>
+      <p class="greeting-text" id="greetingText">Takvim hazırlanıyor...</p>
+      <div class="stats-row" id="statsRow"></div>
+      <div class="quick-actions">
+        <button id="btnExportIcs" class="btn btn-primary">
+          📲 Telefon Takvimine Aktar (.ics)
+        </button>
+      </div>
+    </section>
+
+    <!-- Ay Seçici -->
+    <section class="month-nav">
+      <button id="btnPrevMonth" class="nav-btn" aria-label="Önceki Ay">◀</button>
+      <div class="month-center">
+        <h2 id="currentMonthLabel">Aralık 2026</h2>
+        <button id="btnToday" class="link-btn hidden">Bugüne Dön</button>
+      </div>
+      <button id="btnNextMonth" class="nav-btn" aria-label="Sonraki Ay">▶</button>
+    </section>
+
+    <!-- Kategori Filtreleri -->
+    <section class="filters" aria-label="Vergi Türü Filtresi">
+      <button class="chip active" data-filter="all">Tümü</button>
+      <button class="chip" data-filter="kdv">KDV</button>
+      <button class="chip" data-filter="muhtasar">Muhtasar & SGK</button>
+      <button class="chip" data-filter="gecici">Geçici</button>
+      <button class="chip" data-filter="yillik">Gelir / Kurumlar</button>
+      <button class="chip" data-filter="edefter">e-Defter</button>
+    </section>
+
+    <!-- Takvim Kartları -->
+    <section id="eventsList" class="events-list" aria-live="polite"></section>
+
+    <!-- GİB Bilgi Çubuğu -->
+    <footer class="gib-footer">
+      <span id="gibSyncStatus">GİB uzatma durumu: Yerel takvim aktif</span>
+      <a href="https://www.gib.gov.tr/vergi-takvimi" target="_blank" rel="noopener noreferrer">
+        GİB Resmi Sayfası ↗
+      </a>
+    </footer>
+  </main>
+
+  <!-- Süre Uzatma Modalı -->
+  <div id="extendModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="extendModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="extendModalTitle">GİB Süre Uzatımı Ekle</h3>
+      <p id="extendEventName" class="modal-desc"></p>
+      <label class="field">
+        <span>Yeni Son Tarih</span>
+        <input type="date" id="extendDateInput" />
+      </label>
+      <label class="field">
+        <span>Açıklama / Sirküler Notu</span>
+        <input type="text" id="extendNoteInput" placeholder="Örn: GİB VUK Sirküleri ile uzatıldı" />
+      </label>
+      <div class="modal-buttons">
+        <button id="btnResetExtend" class="btn btn-danger-outline hidden">Varsayılana Dön</button>
+        <button id="btnCancelExtend" class="btn btn-secondary">Vazgeç</button>
+        <button id="btnSaveExtend" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ayarlar Modalı -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <h3 id="settingsModalTitle">Takvim Ayarları</h3>
+
+      <label class="field">
+        <span>e-Defter Berat Yükleme Periyodu</span>
+        <select id="settingEdefterMode">
+          <option value="monthly">Aylık (Takip eden 3. ayın son günü)</option>
+          <option value="quarterly">3 Aylık (Geçici Vergi dönemleriyle)</option>
+        </select>
+      </label>
+
+      <label class="checkbox-field">
+        <input type="checkbox" id="settingGecici4" />
+        <span>4. Dönem Geçici Vergi (Şubat) göster</span>
+      </label>
+
+      <label class="field">
+        <span>GİB Uzatma Beslemesi (JSON URL)</span>
+        <input type="url" id="settingGibUrl" placeholder="./gib-uzatmalar.json" />
+        <small class="hint">Ücretsiz GitHub Actions / GitHub Pages JSON linki bağlanabilir.</small>
+      </label>
+
+      <div class="install-box">
+        <strong>📱 Telefona Nasıl Yüklenir? (0 TL)</strong>
+        <ul>
+          <li><b>Android (Chrome):</b> Sağ üst menü (⋮) → <i>"Uygulamayı yükle"</i> veya <i>"Ana ekrana ekle"</i>.</li>
+          <li><b>iPhone (Safari):</b> Alt ortadaki Paylaş (□↑) → <i>"Ana Ekrana Ekle"</i>.</li>
+          <li><b>Bildirimler için:</b> Ana ekrandaki <i>"Telefon Takvimine Aktar (.ics)"</i> butonuna bir kez basın; tüm yılın son günleri alarm olarak telefon takviminize eklenir.</li>
+        </ul>
+      </div>
+
+      <div class="modal-buttons">
+        <button id="btnCloseSettings" class="btn btn-secondary">Kapat</button>
+        <button id="btnSaveSettings" class="btn btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./tax-calendar.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
