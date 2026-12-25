@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T21:08:07+03:00",
+  "updatedAt": "2026-12-26T02:38:30+03:00",
   "source": "e-Defter.gov.tr · eBelge GİB · Haber Akışı",
   "checkedSources": {
-    "edefter": "error:URLError",
-    "ebelge": "error:URLError",
+    "edefter": "ok",
+    "ebelge": "ok",
     "newsRss": "ok"
   },
   "extensions": [],
