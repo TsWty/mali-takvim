@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:53:46+03:00",
+  "updatedAt": "2026-12-29T03:22:34+03:00",
   "source": "e-Defter.gov.tr · eBelge GİB · Haber Akışı",
   "checkedSources": {
     "edefter": "ok",
@@ -7,5 +7,18 @@
     "newsRss": "ok"
   },
   "extensions": [],
-  "recentNotices": []
+  "recentNotices": [
+    {
+      "title": "Taksi Mali Cihaz Uygulamasında Süre Uzatıldı - Alomaliye",
+      "source": "GİB Haber Akışı",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQX0dFSWpYQmFSa2VmWTREeDMxMGk1TmtnZ1JwYjFYUFNzWHdUOHlodVdFbHlIWU9IT0NmT3lpVTFGUHZtcjJ1T01SNU1DQU10X0dIVUxubVQwbWZMVDZHNUtGWjl5aTlXVU0zRkdnUll1QmRkT21RVkJlblhVZWp6QXhnamxrdzYxbmc?oc=5",
+      "publishedAt": "Thu, 24 Dec 2026 20:58:56 GMT"
+    },
+    {
+      "title": "Mali mührü Gebze'deki Kamu SM veriyor, üç yıllık ücret 2.040 lira - Kocaeli Denge",
+      "source": "GİB Haber Akışı",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVEJIdkdTWHcwOFhsOHRlTFo2ckRWS1IyU1FNTHo5MTE0T3JZaUF3dEJFb3dGamZYa2lIZ3lzX2VES1ZnY3hkMG5iMGhSQW1RNUQ2U0JhMXZrb1l0U0tvRlVaWllCLTRtMllLYTVBTVdsSHU4NlNOVi1aajhxQko5bkRON1hGUmVGLVhlVzhTLTRDRW1SekZPRl9NdThyOHp2WU4tX2x3Z2pZQdIBrwFBVV95cUxQV19NUUowNGhuY1ZSRTRvdHphUFotZms1dHhKMlhSWGRoOVQ3OG9udUNfUWdvUmFEUzc4aE56b0g3OHpDX3U3Nmx6c2hSVHh0WHJSWVlGVi0zNFRyTkRjVDgtdkVpczNuVzZTN1dsY2dzZWxSekZjcHFrUTB0emptR1o0UjEwa2NTOHdzNlIwVlBzd1dSWDBic0xpeGdQOHd0OU9PY3JUTGtuZGZWN0xv?oc=5",
+      "publishedAt": "Mon, 28 Dec 2026 09:10:00 GMT"
+    }
+  ]
 }
