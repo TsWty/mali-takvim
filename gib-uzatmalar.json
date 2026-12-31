@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T03:46:07+03:00",
+  "updatedAt": "2026-12-31T14:46:44+03:00",
   "source": "e-Defter.gov.tr · eBelge GİB · Haber Akışı",
   "checkedSources": {
     "edefter": "ok",
@@ -7,12 +7,5 @@
     "newsRss": "ok"
   },
   "extensions": [],
-  "recentNotices": [
-    {
-      "title": "Taksi Mali Cihaz Uygulamasında Süre Uzatıldı - Alomaliye",
-      "source": "GİB Haber Akışı",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQX0dFSWpYQmFSa2VmWTREeDMxMGk1TmtnZ1JwYjFYUFNzWHdUOHlodVdFbHlIWU9IT0NmT3lpVTFGUHZtcjJ1T01SNU1DQU10X0dIVUxubVQwbWZMVDZHNUtGWjl5aTlXVU0zRkdnUll1QmRkT21RVkJlblhVZWp6QXhnamxrdzYxbmc?oc=5",
-      "publishedAt": "Thu, 24 Dec 2026 20:58:56 GMT"
-    }
-  ]
+  "recentNotices": []
 }
