@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:03:17+03:00",
+  "updatedAt": "2027-01-01T15:00:13+03:00",
   "source": "e-Defter.gov.tr · eBelge GİB · Haber Akışı",
   "checkedSources": {
     "edefter": "ok",
@@ -8,12 +8,6 @@
   },
   "extensions": [],
   "recentNotices": [
-    {
-      "title": "GİB'in KDV tebliği yürürlüğe girdi, afet bölgesi bağış istisnası 2028'e uzatıldı - Haberler",
-      "source": "GİB Haber Akışı",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPTk42MkJ2eDZCajg0M3daazZkV3B2c1dYWUdzOHNhOWIwMFZrY0U5YnhzZ1ZBNWstYnRQSHpnblVwSEVId0gtZG5uMm92eGltZWlOTS1uTk9GSHhZLVpJN3NHUkF1ZTF4Ymo3RXhid2dDWmVMTHQ0YmtTeHRUZGNNNThYZElHdVV4d3UxM2pId1dDakFaUG1aMXhWRGJFZ9IBmAFBVV95cUxQLVNuUFpHMnprUE10c1RBTDJOOTJTVmo1UmVnYkYtVGNELUxWTXJsbGJaRk5FbnEyTG1nclpBNTBCd3VrRUtfMG92N2o4MkhnSDcwd1pVT19pV3hVSmxRdnVoMzFvVm9vUGF1T0VUQ3FkT0lWbnpJT1dTbzdXakhocXF4YjQtME9BLVlSUnczTVMtZ01NZlgtVQ?oc=5",
-      "publishedAt": "Thu, 31 Dec 2026 16:29:26 GMT"
-    },
     {
       "title": "Resmi Gazete'deki KDV tebliğiyle afet bölgesi bağış istisnası 2028'e uzatıldı - Son Dakika",
       "source": "GİB Haber Akışı",
@@ -27,10 +21,28 @@
       "publishedAt": "Thu, 31 Dec 2026 19:42:00 GMT"
     },
     {
+      "title": "KDV düzenlemesi Resmi Gazete'de yayımlandı - Nefes Gazetesi",
+      "source": "GİB Haber Akışı",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9WVUNvc0JKZm5ZMnRqcEROTm5SN2U1SDhPODlvQkFJWFpPTkQyZHhtNEVmVWxFVkVCX3N2cFlQVmQwcHh4Yk9KcUZNcWtWUmlCVkNzVktmaTNiX3k0b0I4eDd2NHpxQVdqSnoxTTA5MWszNHpkNjRpUjB6TjJUdw?oc=5",
+      "publishedAt": "Thu, 31 Dec 2026 21:28:33 GMT"
+    },
+    {
+      "title": "KDV uygulamalarında yeni düzenleme Resmi Gazete'de yayımlandı - İnternet Haber",
+      "source": "GİB Haber Akışı",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNU9QY3M2SFVVSkxzR0J3OVU3N285MGIwWUN0WkhPWGQ1cTF5Mm1BYUNIRkstb2tlR2ZZVkVmOEJQQnM1OF83ejRteHRtUUtkOTZndkdNd3pza0F4bmwtN3VPVldDMEtlTUtNSUlESkt3X0RscGlwanlKRmhpNTVZSUZodXV1NGZfNl9lX1JfZHZZd0tOalR0SG02cWZfUXVyQk55TkxB?oc=5",
+      "publishedAt": "Fri, 01 Jan 2027 07:40:00 GMT"
+    },
+    {
       "title": "KDV düzenlemesi 2026: Tebliğle hangi değişiklikler geldi - Diriliş Postası",
       "source": "GİB Haber Akışı",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcTRFV1p6aVZGd3pYemVwaGR3NHNGWWdjYVlJLXdiYktfT0Zkcmg2cG8zeDB1bm9naTBOcWZOSHBXX2o0Z0RGbFVkX3FLeWlTSDZHNG01cURnY2R6SE1rZU94a2NoWDVUYmlwUU41bUJQRlZydzdJU2k1RnlMVXpuS08zZTdIamZTai1KZ2taOA?oc=5",
       "publishedAt": "Thu, 31 Dec 2026 17:18:18 GMT"
+    },
+    {
+      "title": "KDV'de 2027 Düzenlemesi: Hangi Alanlarda Değişiklik Yapıldı? - Paranın Yönü",
+      "source": "GİB Haber Akışı",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObENKbDUwb1h6bmxZREVSYzFqdWVGcDMtMkJDRk9WNXFYZXkwcnZzRHZ0bzdhb2JhTVFCNndVTVJrUGNMLVF3MkdQZVF6YzYxNjZta1JvVzFOa1k4YTlsdGpnWUpvOXplUmp6YmxHWGpfRE1SV2JTV1JtSDhmYUYxZ2h5X1ZobXNnVk5aX0VGbjI0bS03dF9Ebl9xM2NZR1RhSGc?oc=5",
+      "publishedAt": "Fri, 01 Jan 2027 10:52:00 GMT"
     }
   ]
 }
